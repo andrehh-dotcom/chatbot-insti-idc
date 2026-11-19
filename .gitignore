@@ -5,3 +5,6 @@ __pycache__/
 .env
 data/idc.db
 *.db-journal
+
+# paquete de entrega (no versionar)
+entrega/
