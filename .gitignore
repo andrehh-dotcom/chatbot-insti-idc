@@ -8,3 +8,6 @@ data/idc.db
 
 # paquete de entrega (no versionar)
 entrega/
+
+# datos locales del contenedor/runtime
+runtime/

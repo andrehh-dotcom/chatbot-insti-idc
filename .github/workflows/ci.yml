@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+      - name: Pruebas
+        run: python -m pytest -q
+      - name: Simulación sin credenciales
+        run: python scripts/simulate.py --script
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir imagen
+        run: docker build -t chatbot-insti:ci .
+      - name: Arrancar y comprobar el contenedor
+        run: |
+          docker run -d --name ci-bot -p 8000:8000 -e LLM_PROVIDER=none chatbot-insti:ci
+          for i in $(seq 1 25); do
+            curl -fsS http://localhost:8000/healthz && break || sleep 1
+          done
+          curl -fsS http://localhost:8000/healthz
+          curl -fsS -X POST http://localhost:8000/api/chat \
+            -H 'Content-Type: application/json' \
+            -d '{"session_id":"ci","message":"carreras"}' | tee /tmp/reply.json
+          grep -qE '"source"[[:space:]]*:[[:space:]]*"kb"' /tmp/reply.json
+      - name: Registro del contenedor
+        if: always()
+        run: docker logs ci-bot
+      - name: Limpieza
+        if: always()
+        run: docker rm -f ci-bot

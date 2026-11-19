@@ -1,111 +1,187 @@
 # chatbot-insti · Chatbot WhatsApp IDC
 
-Asistente conversacional para el **Instituto de Diseño y Comunicación (IDC)**, Lima, Perú.
-Atiende postulantes, estudiantes, egresados y consultas generales por WhatsApp, captura leads,
-responde FAQ institucional y deriva a atención humana.
+MVP funcional del asistente conversacional del **Instituto de Diseño y Comunicación (IDC)**, Lima, Perú.
+Atiende postulantes, estudiantes, egresados y consultas generales; captura leads, responde FAQ,
+valida identidad y deriva a atención humana.
 
-> Estado: **avance de arquitectura + esqueleto local ejecutable**. No está conectado a Meta ni a Q10.
-> Todo lo que depende de terceros está marcado `PENDIENTE` en la documentación.
+> **Estado:** MVP ejecutable en un contenedor, con chat web para demostrarlo y webhook de WhatsApp listo.
+> El modelo de lenguaje es **opcional y remoto**: el bot funciona sin él y sin internet.
+> Lo que depende de terceros (Meta, Q10, tarifario) está marcado `PENDIENTE`.
 
-## Qué incluye
+## Demo en 3 comandos
 
-| Documento | Contenido |
+Con Docker (Windows 11, Linux o macOS):
+
+```bash
+docker compose up --build -d
+# abrir http://localhost:8000
+```
+
+Sin Docker, con Python 3.11+:
+
+```bash
+make install
+make run        # http://127.0.0.1:8000
+make sim        # conversación por consola, sin navegador
+make test       # pruebas
+```
+
+La primera vez que se construye la imagen tarda 2–4 minutos. Después arranca en segundos.
+
+## Qué hace hoy
+
+| Capacidad | Estado |
 |---|---|
-| [`docs/01-diagnostico-documentos.md`](docs/01-diagnostico-documentos.md) | Requisitos, contradicciones y huecos de los dos PDFs del proyecto |
-| [`docs/02-dictamen-consejo.md`](docs/02-dictamen-consejo.md) | Auditoría Defensor/Fiscal/Juez con 10 hallazgos priorizados |
-| [`docs/03-cuestionario-idc.md`](docs/03-cuestionario-idc.md) | 33 preguntas para cerrar el alcance (con respuesta por defecto) |
-| [`docs/04-costos-operacion.md`](docs/04-costos-operacion.md) | Costos oficiales de WhatsApp en Perú y 3 escenarios |
-| [`docs/05-avance-ejecutivo.md`](docs/05-avance-ejecutivo.md) | Resumen de una página para la reunión |
-| [`docs/06-escenarios-prueba.md`](docs/06-escenarios-prueba.md) | Casos de prueba y criterios de aceptación |
-| [`docs/avance.html`](docs/avance.html) | Brief imprimible (A4) |
-| [`docs/00-prompt-mejorado.md`](docs/00-prompt-mejorado.md) | Cómo se convirtió el pedido en esta especificación |
+| Chat web de prueba en `/` | Funcional |
+| Webhook de WhatsApp Cloud API (mock por defecto) | Funcional; falta número de Meta |
+| Menú por perfil: postulante, estudiante, egresado, información | Funcional |
+| Captura de leads en SQLite | Funcional |
+| Identidad con DNI + fecha de nacimiento (DDMM) | Funcional, 2 intentos |
+| FAQ institucional determinista (12 entradas) | Funcional |
+| Respuestas abiertas con LLM + contexto (RAG) | Opcional, con clave gratuita |
+| Derivación por horario y tickets | Funcional |
+| Logs seudonimizados (hash de DNI) | Funcional |
+| Consola de atención humana | `PENDIENTE` |
+| Conexión real a Q10 | `PENDIENTE` (adaptador listo) |
 
-## Arranque rápido (sin credenciales de Meta)
+## Modelo de lenguaje: opciones gratuitas
 
-Requiere Python 3.11+.
+El bot no depende de un modelo para funcionar. Si se configura uno, solo se usa cuando la base de
+conocimiento no alcanza, con las 3 entradas más parecidas como contexto.
 
-```bash
-make install    # crea .venv e instala dependencias
-make sim        # conversación completa por consola, modo mock
-make test       # 8 escenarios críticos automatizados
-make run        # webhook en http://127.0.0.1:8000
+| Proveedor | Coste | Modelo por defecto | Límite gratuito | Recomendación |
+|---|---|---|---|---|
+| `none` | $0 | — | Sin límite | Demo offline |
+| `groq` | Gratis con cuenta | `openai/gpt-oss-120b` | 30 req/min · 1.000/día | **Mejor para la demo** (rápido) |
+| `gemini` | Gratis con cuenta Google | `gemini-2.5-flash` | Se ve por proyecto en AI Studio | Mejor español |
+| `openrouter` | Gratis con cuenta | `openrouter/free` | 20 req/min · 50/día | Probar modelos |
+| `zen` | Con clave propia | `deepseek-v4.1-flash-free` | La API gratuita devolvió 429 | Solo con tu clave |
+| `custom` | Depende | el que definas | — | Otro endpoint compatible |
+
+Detalle, límites verificados y configuración exacta: [`docs/07-modelos-gratuitos.md`](docs/07-modelos-gratuitos.md).
+
+**Lo que se comprobó de OpenCode Zen (19-nov-2026):** el catálogo responde y es compatible con OpenAI,
+pero la inferencia gratuita por API devuelve `429 FreeUsageLimitError`; los modelos gratis están
+pensados para usarse dentro de OpenCode. No es la vía para una demo de terceros.
+
+## Windows 11
+
+Guía completa: [`docs/08-despliegue-windows.md`](docs/08-despliegue-windows.md).
+
+Resumen:
+
+```powershell
+Copy-Item .env.example .env   # opcional
+docker compose up --build -d
+Start-Process http://localhost:8000
 ```
 
-Verificar el webhook (lo mismo que hará Meta):
+O `powershell -ExecutionPolicy Bypass -File scripts/start.ps1`.
 
-```bash
-curl "http://127.0.0.1:8000/webhook?hub.mode=subscribe&hub.verify_token=idc-demo&hub.challenge=ping"
-# → ping
-```
+Para usarlo desde un celular en la misma red: `http://IP_DEL_EQUIPO:8000` (ver guía y regla de firewall).
 
 ## Arquitectura
 
 ```
-WhatsApp (Cloud API)
-        │  webhook
+Navegador / WhatsApp
+        │
         ▼
 ┌──────────────────────────────┐
-│  app/main.py  (FastAPI)      │
-│  verify + receive            │
+│ app/main.py (FastAPI)        │  /  · /api/chat · /webhook · /healthz
 └──────────────┬───────────────┘
                ▼
-┌──────────────────────────────┐        ┌──────────────────────┐
-│  app/router.py               │───────▶│  app/rag.py          │
-│  estados por sesión:         │        │  FAQ local (sin LLM) │
-│  menú · postulante · DNI ·   │        └──────────────────────┘
-│  egresado · info · humano    │
-└───────┬──────────────┬───────┘
+┌──────────────────────────────┐     ┌─────────────────────────┐
+│ app/router.py                │────▶│ app/rag.py              │
+│ menús + estados por sesión   │     │ FAQ determinista        │
+└───────┬──────────────┬───────┘     └─────────────────────────┘
+        │              │
         ▼              ▼
 ┌───────────────┐  ┌──────────────────────────┐
-│ app/whatsapp  │  │ app/repositories.py      │
-│ Mock / Cloud  │  │ SQLite (seed) │ Q10      │
-└───────────────┘  └──────────────────────────┘
+│ app/flows.py  │  │ app/repositories.py      │
+│ leads, DNI,   │  │ SQLite (seed) │ Q10      │
+│ tickets       │  └──────────────────────────┘
+└───────────────┘
+        │ (solo si la KB no alcanza)
+        ▼
+┌──────────────────────────────┐
+│ app/assistant.py → app/llm.py│  Gemini · Groq · OpenRouter · Zen · custom
+└──────────────────────────────┘
 ```
 
-## Decisiones de diseño
+## Endpoints
 
-- **Local de verdad, salvo el transporte.** La aplicación, la base de datos y el conocimiento viven en
-  infraestructura propia. WhatsApp obliga a pasar por Meta: eso no se puede autoalojar.
-- **Sin LLM obligatorio.** La recuperación es determinista: no alucina y cuesta USD 0. El LLM queda como
-  capa opcional cuando el volumen de FAQ lo justifique.
-- **Identidad con segundo factor.** DNI + fecha de nacimiento (`DDMM`), 2 intentos y respuesta neutra.
-  El DNI nunca se guarda en claro en los logs (hash truncado).
-- **Presupuesto de mensajes.** Cada saliente cuesta dinero: el router agrupa respuestas y evita
-  confirmaciones innecesarias.
-- **Contenido con vigencia.** Lo que está `pendiente` no se responde como dato oficial.
+| Método | Ruta | Uso |
+|---|---|---|
+| `GET` | `/` | Chat de prueba (HTML) |
+| `POST` | `/api/chat` | `{"session_id","message"}` → `{"reply","source","provider","buttons"}` |
+| `GET` | `/webhook` | Verificación de Meta (`hub.challenge`) |
+| `POST` | `/webhook` | Mensajes de WhatsApp Cloud API |
+| `GET` | `/healthz` | Estado, modo, proveedor LLM y zona horaria |
+
+`source` indica de dónde salió la respuesta: `menu`, `kb`, `llm`, `human` o `fallback`.
+
+## Configuración
+
+Copia `.env.example` a `.env`. Sin `.env`, todo funciona en modo determinista (`LLM_PROVIDER=none`).
+
+```env
+LLM_PROVIDER=groq
+LLM_API_KEY=gsk_...
+# LLM_MODEL=openai/gpt-oss-120b   # opcional
+```
+
+La clave vive solo en el servidor. No se envía al navegador ni se escribe en los logs.
 
 ## Estructura
 
 ```
-app/            lógica del bot (webhook, router, datos, WhatsApp)
+app/            API, router, flujos, datos, RAG y capa LLM
+static/         chat de prueba (HTML sin dependencias)
 data/           esquema, seed sintético y base de conocimiento
-scripts/        simulador de conversación
-tests/          pruebas de los flujos críticos
-docs/           diagnóstico, dictamen, alcance, costos y avance
+scripts/        simulador de consola y arranque en Windows
+tests/          pruebas de flujos, LLM y API
+docs/           diagnóstico, consejo, alcance, costos, modelos y despliegue
+Dockerfile · docker-compose.yml · .github/workflows/ci.yml
 ```
 
-## Configuración
+## Pruebas y verificación
 
-Copia `.env.example` a `.env` y ajusta. Por defecto corre en `WHATSAPP_MODE=mock`
-(no envía nada a Meta) y con `IDENTITY_MODE=secure`.
+```bash
+make test                       # 8 flujos + LLM + API
+python scripts/simulate.py --script
+docker compose exec chatbot python -c "import urllib.request;print(urllib.request.urlopen('http://127.0.0.1:8000/healthz').read())"
+```
 
-Para producción con Cloud API se necesita: Meta Business Manager verificado, número dedicado,
-token de sistema y `WHATSAPP_VERIFY_TOKEN` propio. Ver `docs/04-costos-operacion.md`.
+La CI construye la imagen y comprueba `/healthz` y `/api/chat` en cada push.
 
-## Costo de referencia
+## Costo
 
-1.000 conversaciones/mes × 6 mensajes ≈ **USD 159/mes (S/ 529)**, de los cuales USD 150 son de Meta
-(tarifa Perú por mensaje entregado, vigente desde 01-oct-2026). Detalle y fuentes en
-[`docs/04-costos-operacion.md`](docs/04-costos-operacion.md).
+El bot no cuesta por sí mismo. WhatsApp cobra **por mensaje entregado**: en Perú, USD 0.030
+(S/ 0.0998), con 1.000 mensajes de servicio gratis al mes. Con 1.000 conversaciones y 6 mensajes:
+≈ **S/ 529/mes**. Modelo completo y fuentes en [`docs/04-costos-operacion.md`](docs/04-costos-operacion.md).
 
-## Estado de los pendientes
+## Documentación
 
+| Documento | Contenido |
+|---|---|
+| [`docs/01-diagnostico-documentos.md`](docs/01-diagnostico-documentos.md) | Requisitos, contradicciones y huecos de los dos PDFs |
+| [`docs/02-dictamen-consejo.md`](docs/02-dictamen-consejo.md) | Auditoría con 10 hallazgos priorizados |
+| [`docs/03-cuestionario-idc.md`](docs/03-cuestionario-idc.md) | 33 preguntas para cerrar el alcance |
+| [`docs/04-costos-operacion.md`](docs/04-costos-operacion.md) | Costos oficiales de WhatsApp en Perú |
+| [`docs/05-avance-ejecutivo.md`](docs/05-avance-ejecutivo.md) | Resumen de una página |
+| [`docs/06-escenarios-prueba.md`](docs/06-escenarios-prueba.md) | Casos de prueba y criterios |
+| [`docs/07-modelos-gratuitos.md`](docs/07-modelos-gratuitos.md) | Proveedores, límites y privacidad |
+| [`docs/08-despliegue-windows.md`](docs/08-despliegue-windows.md) | Instalación en Windows 11 |
+| [`docs/09-guion-demo.md`](docs/09-guion-demo.md) | Guion de la demo de 5 minutos |
+
+## Pendientes
+
+- `PENDIENTE` · Número de WhatsApp, Meta Business Manager y método de pago.
 - `PENDIENTE` · Accesos y esquema real de Q10.
-- `PENDIENTE` · Meta Business Manager, número y método de pago de IDC.
 - `PENDIENTE` · Tarifario, cronograma y TUPA oficiales.
 - `PENDIENTE` · Política de privacidad y consentimiento (Ley 29733).
-- `PENDIENTE` · Colaborador `andrehuapaya21@gmail.com`: la cuenta de GitHub no existe y la API solo
-  invita por *username*.
+- `PENDIENTE` · Consola de tickets con dueño y plazo.
+- `PENDIENTE` · Alta del colaborador de GitHub (la cuenta indicada no existe).
 
 ## Equipo
 

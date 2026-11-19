@@ -37,6 +37,22 @@ class KnowledgeBase:
     def get(self, entry_id: str) -> dict | None:
         return next((e for e in self.entries if e["id"] == entry_id), None)
 
+    @staticmethod
+    def _score(entry: dict, wanted: set[str]) -> float:
+        focus = set(tokens(f"{entry['tema']} {entry['pregunta']}"))
+        body = set(tokens(entry["respuesta"]))
+        hits = sum(2 if t in focus else 1 for t in wanted if t in focus or t in body)
+        return hits / (2 * len(wanted))
+
+    def rank(self, query: str, k: int = 3) -> list[dict]:
+        """Mejores entradas por score, sin umbral (para armar contexto RAG)."""
+        wanted = set(tokens(query))
+        if not wanted:
+            return []
+        scored = [(self._score(e, wanted), i, e) for i, e in enumerate(self.entries)]
+        scored.sort(key=lambda item: (-item[0], item[1]))
+        return [entry for score, _, entry in scored[:k] if score > 0]
+
     def search(self, query: str) -> tuple[str | None, float]:
         """Devuelve (respuesta, score). Score normalizado entre 0 y 1."""
         wanted = set(tokens(query))
@@ -44,10 +60,7 @@ class KnowledgeBase:
             return None, 0.0
         best_entry, best_score = None, 0.0
         for entry in self.entries:
-            focus = set(tokens(f"{entry['tema']} {entry['pregunta']}"))
-            body = set(tokens(entry["respuesta"]))
-            hits = sum(2 if t in focus else 1 for t in wanted if t in focus or t in body)
-            score = hits / (2 * len(wanted))
+            score = self._score(entry, wanted)
             if score > best_score:  # estricto: los empates conservan el primer archivo
                 best_entry, best_score = entry, score
         if best_entry is None or best_score < self.threshold:

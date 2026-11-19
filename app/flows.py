@@ -19,6 +19,7 @@ OPCIONES = "1. Postulante\n2. Estudiante\n3. Egresado\n4. Información general"
 class Reply:
     text: str
     buttons: list[str] = field(default_factory=list)
+    source: str = "flow"
 
 
 def is_office_hours(now: datetime) -> bool:
@@ -117,8 +118,10 @@ def derive(conn, s: dict, area: str, now: datetime) -> Reply:
     if is_office_hours(now):
         log_event(conn, s, f"derivacion:{area}", "dentro_de_horario")
         return Reply(f"Te derivamos a {area}. Escríbenos a admision@idc.edu.pe y te "
-                     "atendemos en horario de oficina (L-V 08:00-13:00 y 17:00-21:30).")
+                     "atendemos en horario de oficina (L-V 08:00-13:00 y 17:00-21:30).",
+                     source="human")
     ticket = create_ticket(conn, s["id"], area, f"Derivación a {area}", now)
     log_event(conn, s, f"derivacion:{area}", f"ticket:{ticket}")
     return Reply(f"Estamos fuera del horario de atención. Registramos tu solicitud "
-                 f"para {area} y te contactamos el siguiente día hábil.")
+                 f"para {area} y te contactamos el siguiente día hábil.",
+                 source="human")

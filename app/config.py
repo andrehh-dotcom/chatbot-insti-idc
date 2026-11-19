@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass, fields
+from dataclasses import dataclass, fields, replace
 
 
 @dataclass(frozen=True)
@@ -17,7 +17,18 @@ class Settings:
     student_source: str = "sqlite"     # sqlite | external
     external_db_dsn: str = ""          # EXTERNAL_DB_DSN
     kb_threshold: float = 0.35         # KB_THRESHOLD
+    llm_provider: str = "none"         # LLM_PROVIDER
+    llm_api_key: str = ""              # LLM_API_KEY
+    llm_model: str = ""                # LLM_MODEL
+    llm_base_url: str = ""             # LLM_BASE_URL
+    llm_timeout: float = 20.0          # LLM_TIMEOUT
+    llm_max_tokens: int = 220          # LLM_MAX_TOKENS
+    llm_temperature: float = 0.2       # LLM_TEMPERATURE
 
+
+PROVIDERS = {"none", "zen", "gemini", "groq", "openrouter", "custom"}
+NUMERIC = {"kb_threshold": float, "llm_timeout": float,
+           "llm_temperature": float, "llm_max_tokens": int}
 
 ENV_KEYS = {
     "mode": "WHATSAPP_MODE",
@@ -30,6 +41,13 @@ ENV_KEYS = {
     "student_source": "STUDENT_SOURCE",
     "external_db_dsn": "EXTERNAL_DB_DSN",
     "kb_threshold": "KB_THRESHOLD",
+    "llm_provider": "LLM_PROVIDER",
+    "llm_api_key": "LLM_API_KEY",
+    "llm_model": "LLM_MODEL",
+    "llm_base_url": "LLM_BASE_URL",
+    "llm_timeout": "LLM_TIMEOUT",
+    "llm_max_tokens": "LLM_MAX_TOKENS",
+    "llm_temperature": "LLM_TEMPERATURE",
 }
 
 
@@ -41,7 +59,14 @@ def load_settings(env: dict[str, str] | None = None) -> Settings:
         raw = source.get(ENV_KEYS[field.name])
         if raw is None or raw == "":
             continue
-        values[field.name] = float(raw) if field.name == "kb_threshold" else raw
+        caster = NUMERIC.get(field.name)
+        if caster is None:
+            values[field.name] = raw
+            continue
+        try:
+            values[field.name] = caster(raw)
+        except ValueError as exc:
+            raise ValueError(f"{ENV_KEYS[field.name]} no es numérico: {raw}") from exc
 
     settings = Settings(**values)  # type: ignore[arg-type]
     if settings.mode not in {"mock", "cloud"}:
@@ -50,4 +75,14 @@ def load_settings(env: dict[str, str] | None = None) -> Settings:
         raise ValueError(f"IDENTITY_MODE inválido: {settings.identity_mode}")
     if settings.student_source not in {"sqlite", "external"}:
         raise ValueError(f"STUDENT_SOURCE inválido: {settings.student_source}")
+    provider = settings.llm_provider.strip().lower()
+    if provider not in PROVIDERS:
+        raise ValueError(f"LLM_PROVIDER inválido: {settings.llm_provider}")
+    if provider != "none" and not settings.llm_api_key:
+        if provider != "zen":
+            raise ValueError(
+                f"Falta LLM_API_KEY para el proveedor '{provider}'. "
+                "Defínela en el entorno o usa LLM_PROVIDER=none.")
+        settings = replace(settings, llm_api_key="public")
     return settings
+

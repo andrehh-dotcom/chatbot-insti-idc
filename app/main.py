@@ -1,19 +1,25 @@
-"""API FastAPI: webhook de WhatsApp Cloud API y healthcheck."""
+"""API FastAPI: webhook de WhatsApp, chat web y healthcheck."""
 from __future__ import annotations
 
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI, Request
-from fastapi.responses import PlainTextResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, PlainTextResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
 
 from . import db
 from .config import load_settings
+from .llm import build_llm
 from .repositories import build_student_repository
 from .router import Router
 from .whatsapp import build_sender
 
 logger = logging.getLogger("idc.bot")
+ROOT = Path(__file__).resolve().parent.parent
+STATIC_DIR = ROOT / "static"
 
 
 @asynccontextmanager
@@ -24,14 +30,40 @@ async def lifespan(app: FastAPI):
     db.seed_db(conn)
     app.state.settings = settings
     app.state.conn = conn
-    app.state.router = Router(conn, build_student_repository(conn, settings), settings)
+    app.state.llm = build_llm(settings)
+    app.state.router = Router(conn, build_student_repository(conn, settings),
+                              settings, llm=app.state.llm)
     app.state.sender = build_sender(settings)
-    logger.info("IDC bot iniciado en modo %s (DB %s)", settings.mode, settings.db_path)
+    logger.info("IDC bot iniciado en modo %s (DB %s) con LLM %s",
+                settings.mode, settings.db_path, settings.llm_provider)
     yield
     conn.close()
 
 
 app = FastAPI(title="Chatbot IDC WhatsApp", version="0.1.0", lifespan=lifespan)
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+class ChatIn(BaseModel):
+    session_id: str = "web"
+    message: str = ""
+
+
+@app.get("/")
+def index():
+    return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.post("/api/chat")
+def chat(body: ChatIn, request: Request):
+    text = body.message.strip()
+    if not text:
+        raise HTTPException(status_code=400, detail="message no puede estar vacío")
+    router: Router = request.app.state.router
+    reply = router.handle(body.session_id or "web", text)
+    return {"reply": reply.text, "source": reply.source,
+            "provider": request.app.state.settings.llm_provider,
+            "buttons": reply.buttons}
 
 
 @app.get("/webhook")
@@ -93,5 +125,6 @@ def health(request: Request):
         "mode": settings.mode,
         "identity_mode": settings.identity_mode,
         "tz": settings.tz,
+        "llm": settings.llm_provider,
         "sessions": len(request.app.state.router.sessions),
     }

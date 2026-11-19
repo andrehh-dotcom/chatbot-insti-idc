@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot IDC · MVP</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column;
+         font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+         font-size: 15px; color: #111; background: #fff; }
+  header { display: flex; justify-content: space-between; align-items: baseline;
+           gap: 8px; padding: 10px 14px; border-bottom: 1px solid #ddd;
+           font-size: 13px; }
+  header strong { font-size: 15px; }
+  #provider { color: #666; }
+  #log { flex: 1; overflow-y: auto; padding: 14px; display: flex;
+         flex-direction: column; gap: 10px; }
+  .msg { max-width: 85%; padding: 8px 11px; border-radius: 10px;
+         white-space: pre-wrap; word-wrap: break-word; }
+  .msg.me { align-self: flex-end; background: #111; color: #fff; }
+  .msg.bot { align-self: flex-start; background: #f2f2f2; }
+  .tag { display: block; margin-top: 4px; font-size: 11px; color: #777; }
+  .msg.me .tag { color: #ccc; text-align: right; }
+  form { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid #ddd; }
+  input { flex: 1; min-width: 0; padding: 10px 12px; font-size: 15px;
+          border: 1px solid #ccc; border-radius: 8px; }
+  button { padding: 10px 16px; font-size: 15px; border: 0; border-radius: 8px;
+           background: #111; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Chatbot IDC · MVP</strong>
+  <span id="provider">proveedor: …</span>
+</header>
+<main id="log"></main>
+<form id="form">
+  <input id="msg" autocomplete="off" placeholder="Escribe tu pregunta…"
+         aria-label="Mensaje">
+  <button id="send" type="submit">Enviar</button>
+</form>
+<script>
+  const log = document.getElementById('log');
+  const form = document.getElementById('form');
+  const input = document.getElementById('msg');
+  const sendBtn = document.getElementById('send');
+  const provider = document.getElementById('provider');
+
+  let sessionId = localStorage.getItem('idc_session');
+  if (!sessionId) {
+    sessionId = crypto.randomUUID();
+    localStorage.setItem('idc_session', sessionId);
+  }
+
+  function append(who, text, source) {
+    const el = document.createElement('div');
+    el.className = 'msg ' + who;
+    el.textContent = text;
+    if (source) {
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = source;
+      el.appendChild(tag);
+    }
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+
+  fetch('/healthz')
+    .then(r => r.json())
+    .then(d => { provider.textContent = 'proveedor: ' + (d.llm || 'none'); })
+    .catch(() => { provider.textContent = 'proveedor: desconocido'; });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    append('me', text);
+    const waiting = append('bot', '…');
+    sendBtn.disabled = true;
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: sessionId, message: text })
+      });
+      const data = await res.json();
+      waiting.remove();
+      if (res.ok) {
+        append('bot', data.reply, data.source);
+      } else {
+        append('bot', data.detail || 'No pude procesar tu mensaje.', 'error');
+      }
+    } catch (err) {
+      waiting.remove();
+      append('bot', 'No pude conectar con el servidor.', 'error');
+    } finally {
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  });
+
+  input.focus();
+</script>
+</body>
+</html>

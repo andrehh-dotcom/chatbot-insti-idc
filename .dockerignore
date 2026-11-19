@@ -1,0 +1,20 @@
+# Lo que no debe entrar en la imagen
+.git
+.gitignore
+.venv
+__pycache__
+*.py[cod]
+.pytest_cache
+entrega
+docs
+tests
+*.db
+*.db-journal
+.env
+.env.example
+README.md
+Makefile
+pytest.ini
+Dockerfile
+docker-compose.yml
+.github
