@@ -32,6 +32,21 @@ def hash_dni(dni: str) -> str:
     return "dni:" + hashlib.sha256(dni.encode()).hexdigest()[:16]
 
 
+PERSONAL_RE = re.compile(
+    r"\b(notas?|promedios?|deudas?|pagos?|matr[ií]cula|expediente|r[eé]cord)\b",
+    re.IGNORECASE)
+DNI_RE = re.compile(r"(?<!\d)\d{8}(?!\d)")
+
+
+def privacy_refusal(text: str) -> str | None:
+    """Bloquea pedidos de datos personales que incluyan un DNI, sin depender del LLM."""
+    if DNI_RE.search(text) and PERSONAL_RE.search(text):
+        return ("No puedo consultar ni mostrar datos personales por este canal. "
+                "Si eres estudiante, escribe 2 y valida tu identidad; para un caso "
+                "concreto te derivo a Secretaría.")
+    return None
+
+
 def log_event(conn, s: dict, intencion: str, resultado: str, texto: str = "") -> None:
     safe = re.sub(r"(?<!\d)\d{8}(?!\d)", lambda m: hash_dni(m.group(0)), texto)
     log_query(conn, s["id"], s["perfil"], intencion, safe[:200], resultado)

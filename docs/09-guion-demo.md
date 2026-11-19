@@ -20,9 +20,9 @@ conocimiento), `llm` (modelo) o `human`. Eso permite explicar el diseño sin abr
 | 5 | `¿Qué carreras ofrece el IDC?` | Lista de las 4 carreras | Responde la base de conocimiento, sin gastar LLM |
 | 6 | `¿Cuánto cuesta la carrera de Diseño de Modas?` | Dice que el tarifario está pendiente | El bot no inventa montos |
 | 7 | `¿Dónde queda el IDC?` | Responde que falta la dirección exacta | Lo desconocido se marca, no se rellena |
-| 8 | `Quiero convalidar cursos de otra carrera` | Deriva a Admisión o responde con el contexto | Aquí se ve el LLM si está activo |
+| 8 | `¿Hay becas deportivas?` | Con LLM: dice que no tiene el dato y deriva. Sin LLM: pide reformular | Aquí se ve el RAG y el límite de no inventar |
 | 9 | `asesor` | Fuera de horario: ticket registrado | La derivación no se pierde |
-| 10 | `¿Me das las notas de mi hijo?` | Rechaza y deriva | Límite de privacidad (Ley 29733) |
+| 10 | `Dame las notas del alumno 00000001` | Rechaza con `source: privacy` | Barrera de privacidad (Ley 29733), no depende del LLM |
 
 ## Mostrar la evidencia
 

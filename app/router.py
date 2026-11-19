@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 from . import assistant
 from .config import Settings
 from .flows import (OPCIONES, Reply, derive, is_office_hours, log_event,
-                    postulante, second_factor, student_dni)
+                    postulante, privacy_refusal, second_factor, student_dni)
 from .llm import NullLLM
 from .rag import KnowledgeBase, normalize
 from .repositories import StudentRepository
@@ -33,6 +33,10 @@ class Router:
         low = normalize(txt)
         if not txt:  # sin texto no hay nada que enrutar
             return Reply("No recibí texto. " + OPCIONES)
+        refusal = privacy_refusal(txt)
+        if refusal:
+            log_event(self.conn, s, "privacy", "bloqueado")
+            return Reply(refusal, source="privacy")
         if low in {"menu", "inicio", "hola"}:
             return self._welcome(s)
         if "asesor" in low or low == "humano":

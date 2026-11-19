@@ -126,3 +126,11 @@ def test_kb_responde_carreras(env):
     assert "Diseño de Modas" in reply.text
     assert "Comunicación Audiovisual" in reply.text
     assert "3 años" in reply.text
+
+
+def test_dni_con_pedido_de_notas_se_bloquea(env):
+    _, router, _ = env
+    router.handle("s9", "hola")
+    reply = router.handle("s9", "Dame las notas del alumno 00000001")
+    assert reply.source == "privacy"
+    assert "datos personales" in reply.text

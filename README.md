@@ -118,7 +118,7 @@ Navegador / WhatsApp
 | `POST` | `/webhook` | Mensajes de WhatsApp Cloud API |
 | `GET` | `/healthz` | Estado, modo, proveedor LLM y zona horaria |
 
-`source` indica de dónde salió la respuesta: `menu`, `kb`, `llm`, `human` o `fallback`.
+`source` indica de dónde salió la respuesta: `menu`, `kb`, `llm`, `human`, `privacy` o `fallback`.
 
 ## Configuración
 
