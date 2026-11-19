@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot WhatsApp IDC · Avance 19-nov-2026</title>
+<style>
+  :root{
+    --ink:#12161c; --muted:#5b6675; --line:#dfe4ea; --bg:#ffffff;
+    --accent:#0f5c4d; --accent-soft:#e8f3ef; --warn:#a2500a; --warn-soft:#fdf1e5;
+    --crit:#9b1c1c; --crit-soft:#fbeaea; --chip:#eef1f5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#f4f6f8;color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    font-size:12.5px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  .page{width:210mm;min-height:297mm;margin:16px auto;background:var(--bg);
+    padding:16mm 15mm 12mm;box-shadow:0 2px 18px rgba(18,22,28,.12)}
+  header{display:flex;justify-content:space-between;align-items:flex-start;
+    border-bottom:2.5px solid var(--accent);padding-bottom:10px;margin-bottom:14px}
+  .brand{font-size:19px;font-weight:700;letter-spacing:-.3px}
+  .brand span{color:var(--accent)}
+  .sub{color:var(--muted);font-size:11.5px;margin-top:2px}
+  .meta{text-align:right;color:var(--muted);font-size:10.5px;line-height:1.5}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:var(--accent);
+    margin:16px 0 7px;padding-bottom:3px;border-bottom:1px solid var(--line)}
+  h3{font-size:12.5px;margin:0 0 3px}
+  p{margin:0 0 6px}
+  .lead{font-size:13.5px;line-height:1.5;margin-bottom:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{border:1px solid var(--line);border-radius:7px;padding:9px 10px;break-inside:avoid}
+  .card p{color:var(--muted);font-size:11.5px;margin:0}
+  .badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.5px;
+    padding:1px 6px;border-radius:99px;vertical-align:2px;margin-right:5px}
+  .p0{background:var(--crit-soft);color:var(--crit)}
+  .p1{background:var(--warn-soft);color:var(--warn)}
+  .p2{background:var(--chip);color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:11px}
+  th{text-align:left;color:var(--muted);font-weight:600;font-size:10px;
+    text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--line);padding:5px 6px}
+  td{padding:5px 6px;border-bottom:1px solid var(--line)}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr.total td{font-weight:700;background:var(--accent-soft);border-bottom:none}
+  .chart{display:flex;align-items:flex-end;gap:18px;height:88px;margin:6px 0 2px;padding-left:4px}
+  .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+  .bar i{display:block;background:var(--accent);border-radius:4px 4px 0 0;min-height:3px}
+  .bar b{font-size:10.5px;text-align:center;margin-top:4px;color:var(--muted);font-weight:600}
+  .bar em{font-size:9.5px;text-align:center;color:var(--muted);font-style:normal}
+  .two{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+  ol,ul{margin:0;padding-left:16px}
+  li{margin-bottom:4px}
+  .dec td:first-child{width:26px;color:var(--muted);font-weight:700}
+  .foot{margin-top:14px;padding-top:8px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+  .tag{background:var(--chip);border-radius:4px;padding:1px 5px;font-size:10px}
+  @media print{
+    body{background:#fff;font-size:11px}
+    .page{margin:0;box-shadow:none;width:auto;min-height:auto;padding:10mm 11mm}
+    @page{size:A4;margin:0}
+  }
+  @media (max-width:760px){
+    .page{width:auto;margin:0;padding:18px}
+    .grid2,.two{grid-template-columns:1fr}
+    header{flex-direction:column;gap:6px}
+    .meta{text-align:left}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div>
+    <div class="brand">Chatbot WhatsApp <span>IDC</span></div>
+    <div class="sub">Instituto de Diseño y Comunicación · Avance de arquitectura, alcance y costos</div>
+  </div>
+  <div class="meta">
+    19 de noviembre de 2026<br>
+    Equipo de 6 · VIII ciclo<br>
+    <span class="tag">chatbot-insti</span>
+  </div>
+</header>
+
+<p class="lead">El proyecto está listo para construir el núcleo y demostrarlo sin credenciales de Meta.
+Antes de producción hay <strong>tres correcciones obligatorias</strong> y <strong>seis decisiones</strong> que dependen de IDC.
+El costo mensual lo determina la cantidad de respuestas del bot, no la inteligencia artificial.</p>
+
+<h2>Hallazgos que cambian el plan</h2>
+<div class="grid2">
+  <div class="card"><h3><span class="badge p0">P0</span>El DNI no es una credencial</h3>
+    <p>Ocho dígitos son adivinables y «encontrado / no encontrado» revela quién está matriculado.
+    Se corrige con un segundo factor (fecha de nacimiento), respuesta neutra y límite de intentos. Ya implementado.</p></div>
+
+  <div class="card"><h3><span class="badge p0">P0</span>«24/7» tiene letra chica</h3>
+    <p>El bot puede responder siempre que el usuario escriba. Para iniciar una conversación o avisar
+    fuera de la ventana de 24 h, WhatsApp exige plantillas aprobadas y las cobra.</p></div>
+
+  <div class="card"><h3><span class="badge p0">P0</span>Falta la consola de atención</h3>
+    <p>Hoy «derivar a un asesor» es un correo. Sin una cola de tickets con dueño y plazo, la promesa central
+    no se cumple. El esqueleto ya persiste los tickets.</p></div>
+
+  <div class="card"><h3><span class="badge p1">P1</span>Datos personales en los logs</h3>
+    <p>Guardar DNI y texto libre incumple minimización y finalidad (Ley 29733).
+    Se aplica hash del DNI, retención de 90 días y purga.</p></div>
+
+  <div class="card"><h3><span class="badge p1">P1</span>«Local» no incluye WhatsApp</h3>
+    <p>La aplicación y la base de datos van en servidor propio, pero el transporte siempre pasa por Meta.
+    Se declara así en la política de privacidad.</p></div>
+
+  <div class="card"><h3><span class="badge p2">P2</span>Contenido sin fecha de vigencia</h3>
+    <p>Tarifas y cronograma cambian. Si no hay dueño, versión y fecha, el bot responde datos viejos.
+    Lo marcado «pendiente» no se responde como oficial.</p></div>
+</div>
+
+<h2>Costo de operación · tarifas oficiales de Perú</h2>
+<div class="two">
+  <div>
+    <table>
+      <thead><tr><th>Escenario</th><th class="num">Conv./mes</th><th class="num">Meta</th><th class="num">Total/mes</th></tr></thead>
+      <tbody>
+        <tr><td>Piloto (6 msgs)</td><td class="num">300</td><td class="num">USD 24</td><td class="num">USD 33 · S/ 110</td></tr>
+        <tr class="total"><td>Operación (6 msgs)</td><td class="num">1.000</td><td class="num">USD 150</td><td class="num">USD 159 · S/ 529</td></tr>
+        <tr><td>Pico de admisión</td><td class="num">3.000</td><td class="num">USD 510</td><td class="num">USD 534 · S/ 1.777</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted);font-size:10.5px;margin-top:6px">
+      USD 0.030 por mensaje entregado · 1.000 mensajes gratis/mes por número · sin costo de plataforma.
+      Consulta: 19-nov-2026, vigente desde el 1-oct-2026.
+    </p>
+  </div>
+  <div>
+    <div class="chart" role="img" aria-label="Costo mensual por escenario">
+      <div class="bar"><i style="height:6%"></i><b>S/ 110</b><em>300</em></div>
+      <div class="bar"><i style="height:30%"></i><b>S/ 529</b><em>1.000</em></div>
+      <div class="bar"><i style="height:100%"></i><b>S/ 1.777</b><em>3.000</em></div>
+    </div>
+    <p style="color:var(--muted);font-size:10.5px">
+      Palanca principal: <strong>de 8 a 4 mensajes por conversación el costo de Meta cae 57 %</strong>.
+      El LLM es opcional: el núcleo actual cuesta USD 0 en IA.
+    </p>
+  </div>
+</div>
+
+<h2>Decisiones que necesitamos de IDC</h2>
+<table class="dec">
+  <tr><td>1</td><td>¿Solo información general o también datos personales (notas, pagos, matrícula)?</td></tr>
+  <tr><td>2</td><td>¿Quién es dueño del Meta Business Manager y paga la factura de Meta?</td></tr>
+  <tr><td>3</td><td>¿Cuál es la clave del alumno en Q10 y cómo se exporta el padrón?</td></tr>
+  <tr><td>4</td><td>¿Quién atiende los tickets de derivación y con qué plazo?</td></tr>
+  <tr><td>5</td><td>¿Quién actualiza tarifas, cronograma y TUPA, y cada cuánto?</td></tr>
+  <tr><td>6</td><td>¿Texto de consentimiento y plazo de retención de conversaciones?</td></tr>
+</table>
+
+<h2>Próximos 14 días</h2>
+<ol>
+  <li>Reunión de alcance con IDC (cuestionario de 33 preguntas, 45 minutos).</li>
+  <li>Publicar modelo de datos corregido y especificación definitiva.</li>
+  <li>Conectar el adaptador al padrón real o a su exportación CSV en pruebas.</li>
+  <li>Desplegar en VPS, número de prueba de Meta y 8 escenarios críticos.</li>
+  <li>Medir contención con 150 conversaciones y presentar resultados.</li>
+</ol>
+
+<div class="foot">
+  <span>Demostrable hoy: <code>make install &amp;&amp; make sim</code> — sin credenciales de Meta</span>
+  <span>github.com/ImBoolean-2/chatbot-insti</span>
+</div>
+
+</div>
+</body>
+</html>

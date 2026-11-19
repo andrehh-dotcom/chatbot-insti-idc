@@ -1,0 +1,98 @@
+[
+  {
+    "id": "carreras",
+    "tema": "carreras oferta académica diseño publicitario modas interiores comunicación audiovisual",
+    "pregunta": "¿Qué carreras ofrece el IDC?",
+    "respuesta": "El IDC ofrece 4 carreras (3 años cada una):\n1. Diseño Publicitario\n2. Diseño de Modas\n3. Diseño de Interiores\n4. Comunicación Audiovisual\n\n¿Te interesa alguna en particular? Puedo darte más información.",
+    "fuente": "Documento IDC - Oferta académica",
+    "estado": "confirmado"
+  },
+  {
+    "id": "duracion-titulo",
+    "tema": "duración título grado egreso años",
+    "pregunta": "¿Cuánto dura la carrera y qué título obtengo?",
+    "respuesta": "Todas las carreras del IDC duran 3 años y otorgan título a nombre de la Nación.",
+    "fuente": "Documento IDC - Oferta académica",
+    "estado": "confirmado"
+  },
+  {
+    "id": "admision",
+    "tema": "admisión postular inscripción requisitos pasos nuevo ingreso",
+    "pregunta": "¿Cómo postulo al IDC?",
+    "respuesta": "El proceso de admisión se coordina con el área de Admisión del IDC. PENDIENTE: requisitos, pasos y fechas oficiales del proceso vigente.",
+    "fuente": "Pendiente IDC - Admisión",
+    "estado": "pendiente"
+  },
+  {
+    "id": "costos",
+    "tema": "costos tarifario pensiones matrícula precio cuánto cuesta inversión",
+    "pregunta": "¿Cuánto cuesta estudiar en el IDC?",
+    "respuesta": "PENDIENTE: tarifario oficial (pensiones, matrícula y descuentos). No manejamos montos hasta que IDC entregue el tarifario.",
+    "fuente": "Pendiente IDC - Tarifario",
+    "estado": "pendiente"
+  },
+  {
+    "id": "horarios",
+    "tema": "horarios atención oficina asesoría días",
+    "pregunta": "¿Cuál es el horario de atención?",
+    "respuesta": "Atendemos de lunes a viernes de 08:00 a 13:00 y de 17:00 a 21:30 (hora de Lima).",
+    "fuente": "Documento IDC - Atención",
+    "estado": "confirmado"
+  },
+  {
+    "id": "ubicacion",
+    "tema": "ubicación dirección local campus dónde queda Lima",
+    "pregunta": "¿Dónde está el IDC?",
+    "respuesta": "El IDC está en Lima, Perú. PENDIENTE: dirección exacta y referencia del local.",
+    "fuente": "Pendiente IDC - Ubicación",
+    "estado": "pendiente"
+  },
+  {
+    "id": "titulacion",
+    "tema": "titulación trámite título egresado bachiller",
+    "pregunta": "¿Cómo tramito mi título?",
+    "respuesta": "PENDIENTE: requisitos, pasos y costos del trámite de titulación para egresados. Secretaría confirmará el procedimiento.",
+    "fuente": "Pendiente IDC - Titulación",
+    "estado": "pendiente"
+  },
+  {
+    "id": "bolsa",
+    "tema": "bolsa trabajo empleo egresado ofertas portal",
+    "pregunta": "¿Tienen bolsa de trabajo?",
+    "respuesta": "El IDC cuenta con bolsa de trabajo para egresados. PENDIENTE: enlace y requisitos de acceso.",
+    "fuente": "Pendiente IDC - Bolsa de trabajo",
+    "estado": "pendiente"
+  },
+  {
+    "id": "canales",
+    "tema": "canales oficiales contacto correo admisión whatsapp web",
+    "pregunta": "¿Cómo contacto al IDC?",
+    "respuesta": "Canales oficiales: correo admision@idc.edu.pe y el WhatsApp oficial del IDC. Evita comunicarte por canales no verificados.",
+    "fuente": "Documento IDC - Canales oficiales",
+    "estado": "confirmado"
+  },
+  {
+    "id": "q10",
+    "tema": "q10 plataforma académica notas aula virtual url",
+    "pregunta": "¿Cómo entro a Q10?",
+    "respuesta": "Q10 es la plataforma académica del IDC. PENDIENTE: URL de acceso y credenciales (las entrega la institución).",
+    "fuente": "Pendiente IDC - Q10",
+    "estado": "pendiente"
+  },
+  {
+    "id": "pagos",
+    "tema": "pagos cuentas medios banco depósito yape transferencia",
+    "pregunta": "¿Cómo puedo pagar?",
+    "respuesta": "PENDIENTE: cuentas bancarias, medios de pago y procedimiento oficial. No realices pagos a cuentas no confirmadas por el IDC.",
+    "fuente": "Pendiente IDC - Pagos",
+    "estado": "pendiente"
+  },
+  {
+    "id": "matricula",
+    "tema": "matrícula matricula inscripción cursos ciclo proceso",
+    "pregunta": "¿Cómo me matriculo?",
+    "respuesta": "PENDIENTE: cronograma y pasos de matrícula del ciclo. Admisión confirmará fechas y requisitos.",
+    "fuente": "Pendiente IDC - Matrícula",
+    "estado": "pendiente"
+  }
+]
