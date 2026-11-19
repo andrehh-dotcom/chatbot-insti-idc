@@ -29,11 +29,9 @@ def init_db(conn: sqlite3.Connection) -> None:
 
 
 def seed_db(conn: sqlite3.Connection) -> None:
-    """Carga datos demo solo si la tabla de estudiantes está vacía."""
-    total = conn.execute("SELECT COUNT(*) FROM estudiantes").fetchone()[0]
-    if total == 0:
-        conn.executescript((DATA_DIR / "seed.sql").read_text(encoding="utf-8"))
-        conn.commit()
+    """Carga los datos demo en cada arranque; el seed es idempotente (OR IGNORE)."""
+    conn.executescript((DATA_DIR / "seed.sql").read_text(encoding="utf-8"))
+    conn.commit()
 
 
 def get_student(conn: sqlite3.Connection, dni: str) -> dict | None:

@@ -1,28 +1,47 @@
 # 09 · Guion de demo (5 minutos)
 
 Abre `http://localhost:8000`. Cada respuesta muestra de dónde salió: `menu`, `kb` (base de
-conocimiento), `llm` (modelo) o `human`. Eso permite explicar el diseño sin abrir código.
+conocimiento), `llm` (modelo), `flow` (captura de datos), `human` o `privacy`. Eso permite explicar
+el diseño sin abrir código.
 
 ## Antes de empezar
 
 - `LLM_PROVIDER=none` si no hay internet; con clave, `groq` para que responda rápido.
 - Comprobar `http://localhost:8000/healthz` y que el proveedor sea el esperado.
-- Datos de prueba: DNI `00000001` (fecha `1405`), `00000002`, `00000003`.
+- Usuarios de prueba (DNI + fecha `DDMM`):
 
-## Recorrido
+| DNI | Nombre | Carrera | Estado | DDMM |
+|---|---|---|---|---|
+| `00000001` | Alumno Demo Uno | Diseño de Modas | activo | `1405` |
+| `00000002` | Alumno Demo Dos | Diseño Publicitario | activo | `0211` |
+| `00000003` | Alumno Demo Tres | Comunicación Audiovisual | activo | `3001` |
+| `00000004` | Egresada Demo Cuatro | Diseño de Interiores | egresado | `1907` |
+| `00000005` | Alumno Demo Cinco | Diseño de Modas | activo | `0512` |
+| `00000006` | Alumno Demo Seis | Diseño Publicitario | inactivo | `2203` |
+
+Mapa completo de flujos: `docs/10-flujos.md`.
+
+## Recorrido (usuario común)
 
 | # | Escribe | Qué debe pasar | Qué explicar |
 |---|---|---|---|
-| 1 | `hola` | Menú con 4 perfiles | El bot clasifica por audiencia antes de responder |
-| 2 | `1` → nombre → `00000009` → `987654321` → `2` | Alta de postulante y confirmación | El lead queda en la base; el DNI no se guarda en los logs |
-| 3 | `2` → `00000001` → `1405` | Saludo con carrera y ciclo | Identidad con segundo factor, no solo DNI |
-| 4 | `2` → `00000001` → `0000` → `0000` | Derivación a Secretaría | Dos intentos y se corta: no se filtra si el DNI existe |
-| 5 | `¿Qué carreras ofrece el IDC?` | Lista de las 4 carreras | Responde la base de conocimiento, sin gastar LLM |
-| 6 | `¿Cuánto cuesta la carrera de Diseño de Modas?` | Dice que el tarifario está pendiente | El bot no inventa montos |
-| 7 | `¿Dónde queda el IDC?` | Responde que falta la dirección exacta | Lo desconocido se marca, no se rellena |
-| 8 | `¿Hay becas deportivas?` | Con LLM: dice que no tiene el dato y deriva. Sin LLM: pide reformular | Aquí se ve el RAG y el límite de no inventar |
-| 9 | `asesor` | Fuera de horario: ticket registrado | La derivación no se pierde |
-| 10 | `Dame las notas del alumno 00000001` | Rechaza con `source: privacy` | Barrera de privacidad (Ley 29733), no depende del LLM |
+| 1 | `hola` | Menú con 5 opciones | El bot clasifica antes de responder |
+| 2 | `4` → `2` | Horarios de atención | Respuesta directa desde la base de conocimiento |
+| 3 | `5` | Vuelve al menú principal | Ningún menú es un callejón sin salida |
+| 4 | `1` → nombre → `00000009` → `987654321` → `2` | Lead registrado y menú de postulante | El DNI no se guarda en claro en los logs |
+| 5 | `1` | Las 4 carreras | La FAQ no gasta LLM |
+| 6 | `5` | Menú principal | Transición limpia |
+| 7 | `2` → `00000001` → `1405` | Ficha: carrera, ciclo y estado | Identidad con segundo factor |
+| 8 | `4` | Información de pagos | El menú del estudiante ya está autenticado |
+| 9 | `6` | Menú principal | Volver siempre disponible |
+| 10 | `2` → `00000004` → `1907` | Ficha de egresada y menú de egresado | El mismo flujo sirve para otro perfil |
+| 11 | `1` → `1` | Requisitos de titulación (`PENDIENTE`) | Lo que IDC no entregó no se inventa |
+| 12 | `4` → `4` | Menú principal | — |
+| 13 | `5` | Derivación a Admisión | Fuera de horario: ticket registrado |
+| 14 | `Dame las notas del alumno 00000001` | Rechazo con `source: privacy` | La barrera no depende del LLM |
+
+Si te equivocas de opción, el bot repite el menú en lugar de cerrar la conversación: escribe el
+número correcto o `menú`.
 
 ## Mostrar la evidencia
 
@@ -44,8 +63,8 @@ docker compose exec chatbot python -c "import sqlite3;c=sqlite3.connect('/app/ru
 **¿Es ChatGPT?** No: el flujo y los datos son del IDC. El modelo solo redacta cuando la base de
 conocimiento no alcanza, y tiene prohibido inventar.
 
-**¿Dónde están los datos?** En SQLite dentro del contenedor, en la carpeta `runtime/`. Para
-producción se cambia el adaptador a Q10.
+**¿Dónde están los datos?** En SQLite; en Docker, en el volumen `idc-data`. Para producción se
+cambia el adaptador a Q10.
 
 **¿Funciona sin internet?** Sí, con `LLM_PROVIDER=none`. El LLM es un extra.
 

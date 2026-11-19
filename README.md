@@ -34,7 +34,8 @@ La primera vez que se construye la imagen tarda 2–4 minutos. Después arranca 
 |---|---|
 | Chat web de prueba en `/` | Funcional |
 | Webhook de WhatsApp Cloud API (mock por defecto) | Funcional; falta número de Meta |
-| Menú por perfil: postulante, estudiante, egresado, información | Funcional |
+| Menú por perfil con submenús y retorno | Funcional (4 flujos) |
+| Usuarios demo para probar identidad (6) | Funcional |
 | Captura de leads en SQLite | Funcional |
 | Identidad con DNI + fecha de nacimiento (DDMM) | Funcional, 2 intentos |
 | FAQ institucional determinista (12 entradas) | Funcional |
@@ -118,7 +119,7 @@ Navegador / WhatsApp
 | `POST` | `/webhook` | Mensajes de WhatsApp Cloud API |
 | `GET` | `/healthz` | Estado, modo, proveedor LLM y zona horaria |
 
-`source` indica de dónde salió la respuesta: `menu`, `kb`, `llm`, `human`, `privacy` o `fallback`.
+`source` indica de dónde salió la respuesta: `menu`, `kb`, `llm`, `flow`, `human`, `privacy` o `fallback`.
 
 ## Configuración
 
@@ -173,6 +174,7 @@ El bot no cuesta por sí mismo. WhatsApp cobra **por mensaje entregado**: en Per
 | [`docs/07-modelos-gratuitos.md`](docs/07-modelos-gratuitos.md) | Proveedores, límites y privacidad |
 | [`docs/08-despliegue-windows.md`](docs/08-despliegue-windows.md) | Instalación en Windows 11 |
 | [`docs/09-guion-demo.md`](docs/09-guion-demo.md) | Guion de la demo de 5 minutos |
+| [`docs/10-flujos.md`](docs/10-flujos.md) | Mapa de flujos y usuarios de prueba |
 
 ## Pendientes
 

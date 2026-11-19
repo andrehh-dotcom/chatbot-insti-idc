@@ -4,13 +4,17 @@ from __future__ import annotations
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from . import assistant
+from . import assistant, menus
 from .config import Settings
-from .flows import (OPCIONES, Reply, derive, is_office_hours, log_event,
-                    postulante, privacy_refusal, second_factor, student_dni)
+from .flows import (OPCIONES, Reply, derive, log_event, postulante,
+                    privacy_refusal, second_factor, student_dni)
 from .llm import NullLLM
 from .rag import KnowledgeBase, normalize
 from .repositories import StudentRepository
+
+MENU_STATES = frozenset(menus.MENUS)
+MENU_KEYS = {"1", "2", "3", "4", "5", "postulante", "estudiante", "egresado",
+             "informacion", "informacion general"}
 
 
 class Router:
@@ -37,20 +41,20 @@ class Router:
         if refusal:
             log_event(self.conn, s, "privacy", "bloqueado")
             return Reply(refusal, source="privacy")
-        if low in {"menu", "inicio", "hola"}:
+        if low in {"menu", "inicio", "hola", "0"}:
             return self._welcome(s)
-        if "asesor" in low or low == "humano":
+        if "asesor" in low or low in {"humano", "persona"}:
             return derive(self.conn, s, "Admisión", self.now())
         if s["estado"] == "inicio":
             s["estado"] = "menu"  # pregunta libre desde el saludo va a KB/LLM
-            if (low not in {"1", "2", "3", "4", "postulante", "estudiante",
-                            "egresado", "informacion", "informacion general"}
-                    and self.llm.provider == "none" and not self.kb.search(txt)[0]):
+            if (low not in MENU_KEYS and self.llm.provider == "none"
+                    and not self.kb.search(txt)[0]):
                 return self._welcome(s)
         if s["estado"] == "postulante_datos":
             return postulante(self.conn, s, txt)
         if s["estado"] == "estudiante_dni":
-            return student_dni(self.conn, self.repo, self.settings, s, txt, self.now())
+            return student_dni(self.conn, self.repo, self.settings, s, txt,
+                               self.now())
         if s["estado"] == "estudiante_segundo_factor":
             return second_factor(self.conn, s, txt, self.now())
         if s["estado"] == "humano":
@@ -58,6 +62,10 @@ class Router:
                 return self._area(s, low)
             return Reply("Ya registramos tu solicitud. Un asesor te contactará. "
                          "Escribe *menú* para volver.")
+        if s["estado"] in MENU_STATES:
+            reply = menus.handle(s["estado"], low, self.conn, s, self.now(),
+                                 self.kb)
+            return reply or self._submenu_fallback(s, txt)
         return self._menu(s, low, txt)
 
     def _welcome(self, s: dict) -> Reply:
@@ -78,49 +86,28 @@ class Router:
                 return Reply("Escribe tu DNI de 8 dígitos.")
             if low in {"3", "egresado"}:
                 s["estado"] = "egresado_menu"
-                return Reply("Egresado IDC:\n1. Bolsa de trabajo\n"
-                             "2. Trámite de titulación\n3. Volver al menú",
-                             source="menu")
+                return Reply(menus.EGRESADO, source="menu")
             if low in {"4", "informacion", "informacion general"}:
                 s["estado"] = "info_menu"
-                return Reply("Información general:\n1. Carreras\n2. Admisión\n"
-                             "3. Costos\n4. Horarios y ubicación\n5. Volver",
-                             source="menu")
-        elif s["estado"] == "egresado_menu":
-            if low in {"1", "bolsa", "trabajo"}:
-                return self._kb(s, "bolsa")
-            if low in {"2", "titulacion", "titulo"}:
-                return self._kb(s, "titulacion")
-            if low in {"3", "volver"}:
-                return self._welcome(s)
-        elif s["estado"] == "info_menu":
-            if low == "1":
-                return self._kb(s, "carreras")
-            if low == "2":
-                return self._kb(s, "admision")
-            if low == "3":
-                return self._kb(s, "costos")
-            if low == "4":
-                return self._kb_multi(s, "horarios", "ubicacion")
-            if low in {"5", "volver"}:
-                return self._welcome(s)
+                return Reply(menus.INFO, source="menu")
+            if low == "5":
+                return derive(self.conn, s, "Admisión", self.now())
         return self._fallback(s, txt)
 
-    def _kb(self, s: dict, entry_id: str) -> Reply:
-        entry = self.kb.get(entry_id)
-        if entry is None:
-            return Reply("PENDIENTE: información no disponible.")
-        s["fallos"] = 0
-        log_event(self.conn, s, f"kb:{entry_id}", "resuelto")
-        return Reply(entry["respuesta"], source="kb")
-
-    def _kb_multi(self, s: dict, *ids: str) -> Reply:
-        parts = [e["respuesta"] for e in (self.kb.get(i) for i in ids) if e]
-        if not parts:
-            return Reply("PENDIENTE: información no disponible.")
-        s["fallos"] = 0
-        log_event(self.conn, s, "kb:" + ",".join(ids), "resuelto")
-        return Reply("\n\n".join(parts), source="kb")
+    def _submenu_fallback(self, s: dict, txt: str) -> Reply:
+        """Texto libre dentro de un submenú: KB, LLM o repetir menú (sin fallos)."""
+        answer, _ = self.kb.search(txt)
+        if answer:
+            log_event(self.conn, s, "kb_consulta", "resuelto")
+            return Reply(answer, source="kb")
+        if self.llm.provider != "none":
+            texto = assistant.answer(self.llm, self.kb, self.conn, txt)
+            if texto:
+                log_event(self.conn, s, "llm", "resuelto")
+                return Reply(texto, source="llm")
+        log_event(self.conn, s, f"menu:{s['estado']}", "no_entendido")
+        return Reply("No entendí esa opción.\n\n" + menus.text(s["estado"]),
+                     source="menu")
 
     def _area(self, s: dict, low: str) -> Reply:
         if low in {"1", "admision"}:

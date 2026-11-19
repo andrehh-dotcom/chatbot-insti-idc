@@ -12,7 +12,8 @@ from .repositories import StudentRepository
 
 CARRERAS = ("Diseño Publicitario", "Diseño de Modas",
             "Diseño de Interiores", "Comunicación Audiovisual")
-OPCIONES = "1. Postulante\n2. Estudiante\n3. Egresado\n4. Información general"
+OPCIONES = ("1. Postulante\n2. Estudiante\n3. Egresado\n"
+            "4. Información general\n5. Hablar con una persona")
 
 
 @dataclass
@@ -77,9 +78,10 @@ def postulante(conn, s: dict, txt: str) -> Reply:
         return Reply("Indica la carrera que te interesa: 1 a 4, o su nombre.")
     lead_id = create_lead(conn, d["dni"], d["nombre"], d["telefono"], carrera)
     log_event(conn, s, "postulante", f"lead:{lead_id}")
-    s.update(estado="menu", datos={})
-    return Reply(f"¡Listo! Registramos tu interés en {carrera}. "
-                 "Un asesor de Admisión te contactará.\n\n" + OPCIONES)
+    from .menus import POSTULANTE  # local: menus importa flows (evita el ciclo)
+    s.update(estado="postulante_menu", datos={})
+    return Reply(f"¡Listo! Registramos tu interés en {carrera}.\n"
+                 "Un asesor de Admisión te contactará.\n\n" + POSTULANTE)
 
 
 def student_dni(conn, repo: StudentRepository, settings: Settings,
@@ -118,13 +120,16 @@ def second_factor(conn, s: dict, txt: str, now: datetime) -> Reply:
 
 
 def student_ok(conn, s: dict, nota: str = "") -> Reply:
+    from .menus import EGRESADO, ESTUDIANTE  # local: evita el ciclo de import
     a = s["datos"]["alumno"]
-    s.update(estado="menu", perfil="estudiante", fallos=0)
+    egresado = a["estado"] == "egresado"
+    s.update(estado="egresado_menu" if egresado else "estudiante_menu",
+             perfil="estudiante", fallos=0)
     log_event(conn, s, "acceso_estudiante", "ok")
     extra = f"\nNota: {nota}" if nota else ""
     return Reply(f"{a['nombres']} — {a['carrera']}, ciclo {a['ciclo']}, "
-                 f"estado {a['estado']}.{extra}\n\nPuedes consultar información "
-                 "general sobre pagos, matrícula o trámites, o escribir *menú*.")
+                 f"estado {a['estado']}.{extra}\n\n"
+                 + (EGRESADO if egresado else ESTUDIANTE))
 
 
 def derive(conn, s: dict, area: str, now: datetime) -> Reply:

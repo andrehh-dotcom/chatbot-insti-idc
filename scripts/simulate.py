@@ -16,16 +16,13 @@ from app.router import Router  # noqa: E402
 
 SCRIPT = [
     "hola",
-    "1",
-    "Alumno Demo",
-    "00000009",
-    "987654321",
-    "2",
-    "2",
-    "00000001",
-    "1405",
-    "¿Qué carreras ofrece el IDC?",
-    "asesor",
+    "4", "2", "5",                                   # info general: horarios y volver
+    "1", "Alumno Demo", "00000009", "987654321", "2",  # postulante y lead
+    "1", "5",                                        # carreras y volver
+    "2", "00000001", "1405",                         # estudiante validado
+    "4", "6",                                        # pagos y volver
+    "3", "1", "1", "4", "4",                         # egresado: titulación y volver
+    "asesor",                                        # derivación
 ]
 
 

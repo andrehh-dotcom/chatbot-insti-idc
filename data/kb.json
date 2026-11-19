@@ -94,5 +94,13 @@
     "respuesta": "PENDIENTE: cronograma y pasos de matrícula del ciclo. Admisión confirmará fechas y requisitos.",
     "fuente": "Pendiente IDC - Matrícula",
     "estado": "pendiente"
+  },
+  {
+    "id": "tramites",
+    "tema": "trámites convalidaciones constancias solicitud secretaría académica",
+    "pregunta": "¿Cómo hago un trámite o una convalidación?",
+    "respuesta": "Los trámites y convalidaciones se solicitan en Secretaría Académica. PENDIENTE: requisitos, costos del TUPA y plazos.",
+    "fuente": "Pendiente IDC - Trámites",
+    "estado": "pendiente"
   }
 ]
