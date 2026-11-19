@@ -14,7 +14,7 @@ IDC atiende postulantes, estudiantes y egresados por canales saturados (teléfon
 | Dictamen del Consejo de Arquitectura con 10 hallazgos priorizados | Completo | `docs/02-dictamen-consejo.md` |
 | Cuestionario de alcance para IDC (33 preguntas con respuesta por defecto) | Completo | `docs/03-cuestionario-idc.md` |
 | Modelo de costos con tarifas oficiales de Perú | Completo | `docs/04-costos-operacion.md` |
-| MVP ejecutable: chat web, menús, SQLite, WhatsApp en mock y LLM opcional | Completo | `app/`, `static/`, `scripts/`, `tests/` |
+| MVP ejecutable: 4 flujos, chat web, SQLite, WhatsApp en mock y LLM opcional | Completo | `app/`, `static/`, `scripts/`, `tests/` |
 | Entorno controlado: imagen Docker, compose y CI | Completo | `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml` |
 | Repositorio GitHub con colaborador | Creado; falta alta del colaborador | `github.com/ImBoolean-2/chatbot-insti` |
 
@@ -68,7 +68,7 @@ Sin Docker, con Python 3.11+:
 ```bash
 make install   # crea .venv e instala dependencias
 make sim       # conversación guiada por consola, sin Meta
-make test      # 27 pruebas: flujos, LLM simulado y API
+make test      # 35 pruebas: flujos, LLM simulado y API
 make run       # chat y webhook en http://127.0.0.1:8000
 ```
 
