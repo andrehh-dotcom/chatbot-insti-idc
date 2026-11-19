@@ -14,14 +14,15 @@ IDC atiende postulantes, estudiantes y egresados por canales saturados (teléfon
 | Dictamen del Consejo de Arquitectura con 10 hallazgos priorizados | Completo | `docs/02-dictamen-consejo.md` |
 | Cuestionario de alcance para IDC (33 preguntas con respuesta por defecto) | Completo | `docs/03-cuestionario-idc.md` |
 | Modelo de costos con tarifas oficiales de Perú | Completo | `docs/04-costos-operacion.md` |
-| Esqueleto local ejecutable (webhook + menús + SQLite + simulación sin Meta) | Completo | `app/`, `scripts/`, `tests/` |
+| MVP ejecutable: chat web, menús, SQLite, WhatsApp en mock y LLM opcional | Completo | `app/`, `static/`, `scripts/`, `tests/` |
+| Entorno controlado: imagen Docker, compose y CI | Completo | `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml` |
 | Repositorio GitHub con colaborador | Creado; falta alta del colaborador | `github.com/ImBoolean-2/chatbot-insti` |
 
 ## Cinco conclusiones que cambian el plan
 
-1. **La «validación por DNI» no es aceptable tal como está.** Ocho dígitos son adivinables y la respuesta «encontrado / no encontrado» revela quién está matriculado. Se corrige con un segundo factor (fecha de nacimiento) y respuesta neutra; ya está en el esqueleto.
+1. **La «validación por DNI» no es aceptable tal como está.** Ocho dígitos son adivinables y la respuesta «encontrado / no encontrado» revela quién está matriculado. Se corrige con un segundo factor (fecha de nacimiento) y respuesta neutra; ya está en el MVP.
 2. **La promesa «24/7» es solo para conversaciones que inicia el usuario.** Fuera de la ventana de 24 h, WhatsApp exige una plantilla aprobada. Si IDC quiere avisar «su ticket fue atendido», hay que aprobar plantillas y pagarlas.
-3. **Sin consola de atención humana no hay derivación.** Hoy «derivar» es un correo. Se necesita una cola de tickets con dueño y plazo; el esqueleto ya la persiste.
+3. **Sin consola de atención humana no hay derivación.** Hoy «derivar» es un correo. Se necesita una cola de tickets con dueño y plazo; el MVP ya la persiste.
 4. **El costo lo define el número de respuestas del bot, no la IA.** Cada mensaje entregado cuesta S/ 0.0998 en Perú. Con 1.000 conversaciones/mes y 6 mensajes: **S/ 499 de Meta**. Con 4 mensajes: **S/ 299**. El LLM es, como máximo, el 10 % del costo.
 5. **Hay una contradicción de alcance que IDC debe resolver:** ¿el bot solo informa, o también consulta datos personales del estudiante (pagos, notas, matrícula)? Hacer lo segundo exige autenticación fuerte y consentimiento; hacer lo primero es mucho más barato y seguro.
 
@@ -56,11 +57,19 @@ No incluye campañas de marketing (USD 0.0703 por mensaje) ni hardware. Detalle 
 
 ## Demo sin credenciales
 
+Con Docker (recomendado, funciona igual en Windows 11):
+
+```bash
+docker compose up --build -d   # abre http://localhost:8000
+```
+
+Sin Docker, con Python 3.11+:
+
 ```bash
 make install   # crea .venv e instala dependencias
 make sim       # conversación guiada por consola, sin Meta
-make test      # 8 pruebas de los flujos críticos
-make run       # webhook local en http://127.0.0.1:8000
+make test      # 27 pruebas: flujos, LLM simulado y API
+make run       # chat y webhook en http://127.0.0.1:8000
 ```
 
 ## Pendientes declarados
