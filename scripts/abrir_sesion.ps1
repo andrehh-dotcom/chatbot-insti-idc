@@ -62,11 +62,10 @@ if (Test-Path $CodeExe) {
 if ($Browser) {
     $urls = @(
         'http://localhost:8000',
-        'http://localhost:8000/docs',
-        'https://github.com/ImBoolean-2/chatbot-insti'
+        'http://localhost:8000/docs'
     )
     $urlArgs = ($urls | ForEach-Object { '"' + $_ + '"' }) -join ' '
-    Start-Detached -CommandLine ('"{0}" --new-window {1}' -f $Browser, $urlArgs) -Nombre 'Navegador (3 pestañas)'
+    Start-Detached -CommandLine ('"{0}" --new-window {1}' -f $Browser, $urlArgs) -Nombre 'Navegador (chat + /docs)'
 } else {
     Write-Host 'Navegador no encontrado; abre http://localhost:8000 manualmente.' -ForegroundColor Yellow
 }
