@@ -67,9 +67,15 @@ BACK = {
     "info_menu": "5",
 }
 PENDIENTES = {
-    "1": "PENDIENTE: requisitos de titulación. Secretaría confirmará el procedimiento.",
-    "2": "PENDIENTE: costos del trámite de titulación (TUPA).",
-    "3": "PENDIENTE: fechas y formato de entrega de carpetas.",
+    "1": ("Requisitos: certificado de estudios de 6 semestres, constancia de egresado "
+          "y no adeudar, acreditación de EFSRT e idioma extranjero y comprobante de "
+          "pago. Modalidades (RVM 049-2021-MINEDU): Examen de Suficiencia Profesional "
+          "o Proyecto de Aplicación."),
+    "2": ("Costos TUPA 2026: derecho de titulación S/ 450.00, constancia de título en "
+          "trámite S/ 30.00 y duplicado de título S/ 500.00."),
+    "3": ("La recepción de expedientes está vigente todo el año según el cronograma de "
+          "jurados de cada carrera. Plazo de emisión [PENDIENTE: días hábiles]. "
+          "Derivación: academicasecretaria2@gmail.com."),
 }
 
 

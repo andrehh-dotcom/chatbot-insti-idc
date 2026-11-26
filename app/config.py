@@ -3,6 +3,12 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, fields, replace
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+# El archivo .env solo aplica al entorno local (Docker inyecta sus propias vars).
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 
 @dataclass(frozen=True)
@@ -11,7 +17,9 @@ class Settings:
     token: str = ""                    # WHATSAPP_TOKEN
     phone_id: str = ""                 # WHATSAPP_PHONE_ID
     verify_token: str = "idc-demo"     # WHATSAPP_VERIFY_TOKEN
-    db_path: str = "./data/idc.db"     # DB_PATH
+    db_backend: str = "sqlite"         # sqlite | mysql  (DB_BACKEND)
+    db_path: str = "./data/idc.db"     # DB_PATH (solo sqlite)
+    db_dsn: str = ""                   # DB_DSN mysql://usuario:clave@host:3306/base
     identity_mode: str = "secure"      # secure | dni_only
     tz: str = "America/Lima"           # TZ
     student_source: str = "sqlite"     # sqlite | external
@@ -35,7 +43,9 @@ ENV_KEYS = {
     "token": "WHATSAPP_TOKEN",
     "phone_id": "WHATSAPP_PHONE_ID",
     "verify_token": "WHATSAPP_VERIFY_TOKEN",
+    "db_backend": "DB_BACKEND",
     "db_path": "DB_PATH",
+    "db_dsn": "DB_DSN",
     "identity_mode": "IDENTITY_MODE",
     "tz": "TZ",
     "student_source": "STUDENT_SOURCE",
@@ -71,6 +81,10 @@ def load_settings(env: dict[str, str] | None = None) -> Settings:
     settings = Settings(**values)  # type: ignore[arg-type]
     if settings.mode not in {"mock", "cloud"}:
         raise ValueError(f"WHATSAPP_MODE inválido: {settings.mode}")
+    if settings.db_backend not in {"sqlite", "mysql"}:
+        raise ValueError(f"DB_BACKEND inválido: {settings.db_backend}")
+    if settings.db_backend == "mysql" and not settings.db_dsn:
+        raise ValueError("Falta DB_DSN para DB_BACKEND=mysql")
     if settings.identity_mode not in {"secure", "dni_only"}:
         raise ValueError(f"IDENTITY_MODE inválido: {settings.identity_mode}")
     if settings.student_source not in {"sqlite", "external"}:

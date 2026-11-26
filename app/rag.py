@@ -21,8 +21,14 @@ def normalize(text: str) -> str:
     return " ".join(text.split())
 
 
+SINONIMOS = {
+    "donde": "ubicacion", "cuanto": "costo", "cuando": "cronograma",
+}
+
+
 def tokens(text: str) -> list[str]:
-    return [t for t in normalize(text).split() if len(t) >= 3 and t not in STOPWORDS]
+    palabras = [SINONIMOS.get(p, p) for p in normalize(text).split()]
+    return [t for t in palabras if len(t) >= 3 and t not in STOPWORDS]
 
 
 class KnowledgeBase:

@@ -11,3 +11,7 @@ entrega/
 
 # datos locales del contenedor/runtime
 runtime/
+
+# MySQL dedicado del proyecto y logs (no versionar)
+mysql-data/
+logs/

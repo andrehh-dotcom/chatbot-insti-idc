@@ -155,7 +155,7 @@ def test_estudiante_menu_pagos_y_volver(env):
     router.handle("e1", "2")
     router.handle("e1", "00000001")
     router.handle("e1", "1405")
-    assert "cuentas bancarias" in router.handle("e1", "4").text
+    assert "00000288993" in router.handle("e1", "4").text
     assert router.sessions["e1"]["estado"] == "estudiante_menu"
     router.handle("e1", "6")
     assert router.sessions["e1"]["estado"] == "menu"
@@ -167,7 +167,7 @@ def test_egresado_titulacion_ida_y_vuelta(env):
     assert router.sessions["g1"]["estado"] == "egresado_menu"
     router.handle("g1", "1")
     assert router.sessions["g1"]["estado"] == "egresado_titulacion"
-    assert "PENDIENTE: requisitos" in router.handle("g1", "1").text
+    assert "certificado de estudios" in router.handle("g1", "1").text
     router.handle("g1", "4")
     assert router.sessions["g1"]["estado"] == "egresado_menu"
     router.handle("g1", "4")

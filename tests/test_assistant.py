@@ -29,7 +29,7 @@ def test_build_context_formato_y_parametros(tmp_path):
     db.seed_db(conn)
     ctx = build_context(KnowledgeBase(), "carreras", conn=conn)
     assert "P: ¿Qué carreras ofrece el IDC?" in ctx
-    assert "Fuente: Documento IDC - Oferta académica" in ctx
+    assert "Fuente: Prospecto IDC 2026 v6" in ctx
     assert "Estado: confirmado" in ctx
     assert "tarifario: PENDIENTE-IDC" in ctx
     conn.close()

@@ -35,7 +35,7 @@ def test_chat_hola_responde_menu(client):
     assert data["source"] == "menu"
     assert "Postulante" in data["reply"]
     assert data["provider"] == "none"
-    assert data["buttons"] == []
+    assert data["buttons"]  # el menú raíz ofrece opciones clicables
 
 
 def test_chat_carreras_usa_kb(client):

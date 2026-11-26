@@ -1,106 +1,154 @@
 [
   {
     "id": "carreras",
-    "tema": "carreras oferta académica diseño publicitario modas interiores comunicación audiovisual",
+    "tema": "carreras oferta académica diseño publicitario modas interiores comunicación audiovisual código turnos vacantes",
     "pregunta": "¿Qué carreras ofrece el IDC?",
-    "respuesta": "El IDC ofrece 4 carreras (3 años cada una):\n1. Diseño Publicitario\n2. Diseño de Modas\n3. Diseño de Interiores\n4. Comunicación Audiovisual\n\n¿Te interesa alguna en particular? Puedo darte más información.",
-    "fuente": "Documento IDC - Oferta académica",
+    "respuesta": "El IDC ofrece 4 carreras técnicas de 3 años:\n\n1. Diseño Publicitario (M2974-3-007) — Diurno y Nocturno — 50 vacantes\n2. Diseño de Modas (C0714-3-002) — Solo Diurno — 40 vacantes\n3. Diseño de Interiores (M2974-3-008) — Diurno y Nocturno — 50 vacantes\n4. Comunicación Audiovisual (J2659-3-001) — Solo Nocturno — 25 vacantes\n\nTotal: 165 vacantes para 2026. ¿Te interesa alguna en particular?",
+    "fuente": "Prospecto IDC 2026 v6 + Word maestro v1.0",
     "estado": "confirmado"
   },
   {
     "id": "duracion-titulo",
-    "tema": "duración título grado egreso años",
+    "tema": "duración título grado egreso años créditos horas bachiller técnicoEFSRT",
     "pregunta": "¿Cuánto dura la carrera y qué título obtengo?",
-    "respuesta": "Todas las carreras del IDC duran 3 años y otorgan título a nombre de la Nación.",
-    "fuente": "Documento IDC - Oferta académica",
+    "respuesta": "Todas las carreras duran 3 años (6 semestres, 3,264 horas). Al egresar obtienes el grado de Bachiller Técnico y, tras la titulación, el título de Profesional Técnico a nombre de la Nación. Cada plan incluye 384 horas de Experiencias Formativas en Situaciones Reales de Trabajo (EFSRT).",
+    "fuente": "Prospecto IDC 2026 v6",
     "estado": "confirmado"
   },
   {
     "id": "admision",
-    "tema": "admisión postular inscripción requisitos pasos nuevo ingreso",
+    "tema": "admisión postular inscripción requisitos pasos nuevo ingreso documentos fecha",
     "pregunta": "¿Cómo postulo al IDC?",
-    "respuesta": "El proceso de admisión se coordina con el área de Admisión del IDC. PENDIENTE: requisitos, pasos y fechas oficiales del proceso vigente.",
-    "fuente": "Pendiente IDC - Admisión",
-    "estado": "pendiente"
+    "respuesta": "Proceso 2026:\n\n• Inscripción exonerados: 02 al 06 de marzo (resultados 12 de marzo).\n• Inscripción ordinario: 16 de febrero al 25 de marzo.\n• Examen ordinario: sábado 28 de marzo (Grupo 1 Interiores y Publicitario 9:00-11:00; Grupo 2 Modas y Audiovisual 12:00-14:00).\n• Matrícula de ingresantes: 01 al 07 de abril.\n\nRequisitos: 1) Certificados de estudios 1.° a 5.° de secundaria (color blanco), 2) Copia de DNI vigente, 3) Foto tamaño carné, 4) Voucher de S/ 350.00 (excepto PIR), 5) Resolución PIR/discapacidad o acreditación de exoneración según modalidad.\n\nEnvía lo escaneado a admision@idc.edu.pe Y completa la inscripción presencial en oficina de admisión (Art. 19.°).",
+    "fuente": "Prospecto 2026 + Reglamento R.D. 011-2026",
+    "estado": "confirmado"
   },
   {
     "id": "costos",
-    "tema": "costos tarifario pensiones matrícula precio cuánto cuesta inversión",
+    "tema": "costos tarifario pensiones matrícula precio cuánto cuesta inversión derecho examen gratuidad becas",
     "pregunta": "¿Cuánto cuesta estudiar en el IDC?",
-    "respuesta": "PENDIENTE: tarifario oficial (pensiones, matrícula y descuentos). No manejamos montos hasta que IDC entregue el tarifario.",
-    "fuente": "Pendiente IDC - Tarifario",
-    "estado": "pendiente"
+    "respuesta": "Costos oficiales 2026:\n\n• Pensión mensual: S/ 0.00 (gratuita, instituto público del Estado).\n• Derecho de examen: S/ 350.00 (PIR exonerados por Ley 28592).\n• Matrícula ingresantes y regulares 3.°-6.° ciclo: S/ 250.00.\n• Matrícula reingresantes con reserva: S/ 290.00.\n• Matrícula extemporánea (mora): S/ 80.00 adicionales.\n• Repitencia de unidad didáctica: S/ 100.00 | de semestre/módulo: S/ 350.00.\n\nCuenta oficial: Banco de la Nación, Cta. Cte. N.° 00000288993. La exoneración del examen no exonera del pago, salvo beneficiarios PIR.",
+    "fuente": "TUPA 2026 (Excel IDC) + Word maestro v1.0",
+    "estado": "confirmado"
   },
   {
     "id": "horarios",
-    "tema": "horarios atención oficina asesoría días",
+    "tema": "horarios atención oficina asesoría días turnos mañana noche ventanilla",
     "pregunta": "¿Cuál es el horario de atención?",
-    "respuesta": "Atendemos de lunes a viernes de 08:00 a 13:00 y de 17:00 a 21:30 (hora de Lima).",
-    "fuente": "Documento IDC - Atención",
+    "respuesta": "Atención institucional: lunes a viernes, turno mañana 08:00 a 14:00 y turno noche 17:30 a 22:00.\n\nDerivación con asesor humano del bot: lunes a viernes, 08:00 a 13:00 y 17:00 a 21:30 (cierra 30 minutos antes del fin de turno). Fuera de ese horario o en fines de semana se registra un ticket pendiente.\n\nHorario de ventanilla de Caja/Tesorería y Mesa de Partes: [PENDIENTE: confirmar con el IDC].",
+    "fuente": "Word maestro v1.0 — Módulo 4",
     "estado": "confirmado"
   },
   {
     "id": "ubicacion",
-    "tema": "ubicación dirección local campus dónde queda Lima",
+    "tema": "ubicación dirección local campus dónde queda Lima sede referencias transporte",
     "pregunta": "¿Dónde está el IDC?",
-    "respuesta": "El IDC está en Lima, Perú. PENDIENTE: dirección exacta y referencia del local.",
-    "fuente": "Pendiente IDC - Ubicación",
-    "estado": "pendiente"
+    "respuesta": "Sede única: Jirón Chota N.° 1121, Cercado de Lima (Lima 15001).\n\nTeléfonos: (01) 433-4658 y (01) 433-0262.\n\nReferencias de acceso y enlace corto de Google Maps: [PENDIENTE: confirmar con el IDC].",
+    "fuente": "Word maestro v1.0 — Módulo 4",
+    "estado": "confirmado"
   },
   {
     "id": "titulacion",
-    "tema": "titulación trámite título egresado bachiller",
+    "tema": "titulación trámite título egresado bachiller suficiencia proyecto aplicación requisitos costo",
     "pregunta": "¿Cómo tramito mi título?",
-    "respuesta": "PENDIENTE: requisitos, pasos y costos del trámite de titulación para egresados. Secretaría confirmará el procedimiento.",
-    "fuente": "Pendiente IDC - Titulación",
-    "estado": "pendiente"
+    "respuesta": "Modalidades (RVM N.° 049-2021-MINEDU): 1) Examen de Suficiencia Profesional y 2) Proyecto de Aplicación.\n\nRequisitos: certificado de estudios de 6 semestres, constancia de egresado y no adeudar, acreditación de EFSRT e idioma extranjero y comprobante de pago.\n\nCostos TUPA 2026: derecho de titulación S/ 450.00; constancia de título en trámite S/ 30.00; duplicado de título S/ 500.00.\n\nLa recepción de expedientes está vigente todo el año según el cronograma de jurados de cada carrera. Plazo de emisión: [PENDIENTE: confirmar días hábiles].",
+    "fuente": "Word maestro v1.0 — Módulo 3 + TUPA 2026",
+    "estado": "confirmado"
   },
   {
     "id": "bolsa",
-    "tema": "bolsa trabajo empleo egresado ofertas portal",
+    "tema": "bolsa trabajo empleo egresado ofertas portal empleabilidad comunidad",
     "pregunta": "¿Tienen bolsa de trabajo?",
-    "respuesta": "El IDC cuenta con bolsa de trabajo para egresados. PENDIENTE: enlace y requisitos de acceso.",
-    "fuente": "Pendiente IDC - Bolsa de trabajo",
-    "estado": "pendiente"
+    "respuesta": "Sí. El área responsable es el Servicio de Empleabilidad (Unidad de Bienestar y Empleabilidad).\n\nEnlace del portal, canal de registro de egresados y correo de empleabilidad: [PENDIENTE: el IDC debe entregarlos]. Mientras tanto puedes escribir a academicasecretaria2@gmail.com para que te deriven.",
+    "fuente": "Word maestro v1.0 — Módulo 3",
+    "estado": "confirmado"
   },
   {
     "id": "canales",
-    "tema": "canales oficiales contacto correo admisión whatsapp web",
+    "tema": "canales oficiales contacto correo admisión whatsapp web teléfonos redes sociales libros reclamaciones",
     "pregunta": "¿Cómo contacto al IDC?",
-    "respuesta": "Canales oficiales: correo admision@idc.edu.pe y el WhatsApp oficial del IDC. Evita comunicarte por canales no verificados.",
-    "fuente": "Documento IDC - Canales oficiales",
+    "respuesta": "Canales oficiales:\n\n• Web: https://idc.edu.pe/web/\n• Admisión: admision@idc.edu.pe\n• Mesa de Partes: mesadepartes@idc.edu.pe\n• Secretaría Académica: academicasecretaria2@gmail.com\n• Teléfonos: (01) 433-4658 / (01) 433-0262\n• Redes: Facebook (@institutoidc), Instagram (@institutoidc), TikTok y YouTube\n• Libro de Reclamaciones: [PENDIENTE: URL]\n\nEvita comunicarte por canales no verificados. El número de WhatsApp para Cloud API también está [PENDIENTE].",
+    "fuente": "Word maestro v1.0 — Módulo 4",
     "estado": "confirmado"
   },
   {
     "id": "q10",
-    "tema": "q10 plataforma académica notas aula virtual url",
+    "tema": "q10 plataforma académica notas aula virtual url app móvil credenciales asistencia",
     "pregunta": "¿Cómo entro a Q10?",
-    "respuesta": "Q10 es la plataforma académica del IDC. PENDIENTE: URL de acceso y credenciales (las entrega la institución).",
-    "fuente": "Pendiente IDC - Q10",
-    "estado": "pendiente"
+    "respuesta": "Q10 es la plataforma académica del IDC: consulta de horarios, notas, asistencia, aulas virtuales, materiales y ratificación de matrícula.\n\nApp móvil: \"IDC-q10\" en Google Play. La URL web directa está [PENDIENTE: confirmar con el IDC].\n\nSi no puedes ingresar, escribe a academicasecretaria2@gmail.com (Secretaría Académica) o a Soporte Técnico. El bot nunca te pedirá tu contraseña.",
+    "fuente": "Word maestro v1.0 — Módulo 2",
+    "estado": "confirmado"
   },
   {
     "id": "pagos",
-    "tema": "pagos cuentas medios banco depósito yape transferencia",
+    "tema": "pagos cuentas medios banco depósito transferencia voucher cuenta de ahorros pagalo caja",
     "pregunta": "¿Cómo puedo pagar?",
-    "respuesta": "PENDIENTE: cuentas bancarias, medios de pago y procedimiento oficial. No realices pagos a cuentas no confirmadas por el IDC.",
-    "fuente": "Pendiente IDC - Pagos",
-    "estado": "pendiente"
+    "respuesta": "Cuentas bancarias y medios de pago: la cuenta oficial verificada es Banco de la Nación, Cuenta Corriente N.° 00000288993.\n\nMontos TUPA 2026: examen S/ 350.00, matrícula S/ 250.00, reingreso S/ 290.00, mora S/ 80.00, constancias desde S/ 10.00, titulación S/ 450.00.\n\nCanales por tasa (Banco de la Nación / Págalo.pe / Caja institucional): [PENDIENTE: confirmar cuáles aplican a cada tasa]. No realices pagos a cuentas no confirmadas por el IDC.",
+    "fuente": "Word maestro v1.0 + TUPA 2026",
+    "estado": "confirmado"
   },
   {
     "id": "matricula",
-    "tema": "matrícula matricula inscripción cursos ciclo proceso",
+    "tema": "matrícula matricula inscripción cursos ciclo proceso ingresantes ratificación Q10 requisitos",
     "pregunta": "¿Cómo me matriculo?",
-    "respuesta": "PENDIENTE: cronograma y pasos de matrícula del ciclo. Admisión confirmará fechas y requisitos.",
-    "fuente": "Pendiente IDC - Matrícula",
-    "estado": "pendiente"
+    "respuesta": "Ingresantes 2026-I: del 01 al 07 de abril en Secretaría Académica (S/ 250.00). Requisitos: constancia de ingreso, certificado original de secundaria, certificado de salud, declaración jurada simple sin antecedentes penales/judiciales, ficha de matrícula con copia a Tesorería, recibo de pago y foto digital enviada a academicasecretaria2@gmail.com.\n\nRegulares 3.°-6.° ciclo: S/ 250.00 en línea por Q10, previo pago y sin deudas ni sanciones.\n\nReingresantes con reserva: S/ 290.00 (FUT en Mesa de Partes + constancia de reserva + voucher). Extemporánea: S/ 80.00 adicionales.\n\nLa reserva solo procede desde el II módulo (Art. 22.°).",
+    "fuente": "Word maestro v1.0 — Módulo 2",
+    "estado": "confirmado"
   },
   {
     "id": "tramites",
-    "tema": "trámites convalidaciones constancias solicitud secretaría académica",
+    "tema": "trámites convalidaciones constancias solicitud secretaría académica traslado costo plazo",
     "pregunta": "¿Cómo hago un trámite o una convalidación?",
-    "respuesta": "Los trámites y convalidaciones se solicitan en Secretaría Académica. PENDIENTE: requisitos, costos del TUPA y plazos.",
-    "fuente": "Pendiente IDC - Trámites",
-    "estado": "pendiente"
+    "respuesta": "Se solicitan en Secretaría Académica o Mesa de Partes (mesadepartes@idc.edu.pe). Costos TUPA 2026:\n\n• Convalidación por semestre: S/ 150.00 (coincidencia ≥ 80 %; FUT a Dirección General, certificado de notas original, sílabos visados y voucher; antes del inicio de clases).\n• Traslado externo estatal S/ 400.00 | particular S/ 800.00.\n• Traslado de turno: S/ 100.00.\n• Constancias varias: S/ 10.00 | Certificado de 1 semestre: S/ 15.00 | Récord de notas: S/ 20.00.\n• Certificación modular: S/ 30.00 | Copia y visado de sílabo (2 semestres): S/ 30.00.\n• Examen de recuperación modular con jurado: S/ 80.00 | Evaluación extraordinaria: S/ 150.00.\n\nPlazos de atención en días hábiles: [PENDIENTE: confirmar por trámite].",
+    "fuente": "TUPA 2026 (Excel IDC) + Word maestro v1.0",
+    "estado": "confirmado"
+  },
+  {
+    "id": "mallas",
+    "tema": "malla curricular plan de estudios módulos unidades didácticas créditos horas asignaturas carrera",
+    "pregunta": "¿Cómo es la malla curricular de cada carrera?",
+    "respuesta": "Cada carrera tiene 3 módulos formativos:\n\nDiseño Publicitario: M1 Elaboración de piezas gráficas (31 créd.), M2 Desarrollo de contenidos publicitarios (33 créd.), M3 Dirección de proyectos y campañas (34 créd.).\n\nDiseño de Modas: M1 Diseño e ilustración de moda (30 créd.), M2 Patronaje y confección industrial (44 créd.), M3 Desarrollo y producción de colecciones y control de calidad (15 créd.).\n\nDiseño de Interiores: M1 Diseño de espacios residenciales (30 créd.), M2 Proyectos recreacionales, culturales y corporativos (31 créd.), M3 Proyectos comerciales y espacios expositivos (30 créd.).\n\nComunicación Audiovisual: M1 Preproducción y operación audiovisual (35 créd.), M2 Realización audiovisual multiplataforma (31 créd.), M3 Postproducción audiovisual transmedia (37 créd.).\n\nPuedo detallarte las unidades didácticas de cualquier módulo. Los PDFs de malla están [PENDIENTE: URL].",
+    "fuente": "Prospecto IDC 2026 v6 (mallas curriculares)",
+    "estado": "confirmado"
+  },
+  {
+    "id": "vacantes",
+    "tema": "vacantes cupos cantidad cuántos ingresan 165 distribución carreras turno ordinario especial",
+    "pregunta": "¿Cuántas vacantes hay?",
+    "respuesta": "Total 165 vacantes en 2026:\n\n• Diseño Publicitario: 50 (20 diurno + 18 nocturno ordinario, 12 especiales).\n• Diseño de Interiores: 50 (20 diurno + 18 nocturno ordinario, 12 especiales).\n• Diseño de Modas: 40 (30 diurno ordinario, 10 especiales).\n• Comunicación Audiovisual: 25 (17 nocturno ordinario, 8 especiales).",
+    "fuente": "Word maestro v1.0 — 2.4",
+    "estado": "confirmado"
+  },
+  {
+    "id": "examen",
+    "tema": "examen admisión temario estructuras preguntas duración conocimientos habilidades vocacionales creatividad",
+    "pregunta": "¿Cómo es el examen de admisión?",
+    "respuesta": "Duración: 120 minutos. Ingreso 2 horas antes con DNI vigente y constancia de inscripción.\n\n60 % conocimientos (60 preguntas, 10 temas por área): Comunicación, Razonamiento Verbal, Razonamiento Matemático, Cultura General, Matemáticas e Historia del Perú y del Mundo.\n\n40 % habilidades vocacionales/creatividad (2 preguntas prácticas por carrera): por ejemplo, pensamiento creativo y dibujo básico en Modas e Interiores; ingenio, mensaje persuasivo y pensamiento crítico en Publicitario; producción de textos y expresión audiovisual en Comunicación.\n\nSin devolución por retiro o inasistencia (Art. 8.°) ni reprogramación (Art. 12.°). Desempate: promedio de los 5 años de secundaria y puntaje en habilidades específicas (Art. 4.°).",
+    "fuente": "Word maestro v1.0 — 2.4 + Reglamento 2026",
+    "estado": "confirmado"
+  },
+  {
+    "id": "cronograma",
+    "tema": "cronograma fechas calendario admisión matrícula examen resultados inicio clases 2026",
+    "pregunta": "¿Cuáles son las fechas importantes de 2026?",
+    "respuesta": "Cronograma verificado 2026-I:\n\n• 16 feb - 25 mar: inscripción ordinario.\n• 02 - 06 mar: inscripción exonerados y especiales.\n• 12 mar: resultados exonerados.\n• 28 mar: examen general ordinario.\n• Resultados: dentro de las 24 horas en www.idc.edu.pe, Facebook y local institucional (inapelables, Art. 6.°).\n• 01 - 07 abr: matrícula de ingresantes.\n\nRatificación 2026-II, matrícula extemporánea, inicio de clases y siguiente convocatoria: [PENDIENTE: fechas].",
+    "fuente": "Prospecto 2026 + Word maestro v1.0",
+    "estado": "confirmado"
+  },
+  {
+    "id": "modalidades",
+    "tema": "modalidades ingreso ordinario extraordinario exonerado PIR PRONABEC discapacidad deportistas servicio militar",
+    "pregunta": "¿Qué modalidades de ingreso hay?",
+    "respuesta": "1. Examen Ordinario: egresados de secundaria; reserva del 5 % para personas con discapacidad (Ley 29973) y beneficiarios PIR (Ley 28592).\n2. Examen Extraordinario: beneficiarios PRONABEC y extranjeros con documentos apostillados.\n3. Exoneración de examen: 1.° puesto de secundaria, deportistas/artistas calificados por IPD/MINCUL y servicio militar voluntario activo.\n\nLa exoneración del examen no exonera del pago de S/ 350.00, salvo beneficiarios PIR.",
+    "fuente": "Word maestro v1.0 — 2.4",
+    "estado": "confirmado"
+  },
+  {
+    "id": "institucion",
+    "tema": "instituto IDC licenciamiento MINEDU director general historia años trayectoria institucional",
+    "pregunta": "¿Qué es el IDC?",
+    "respuesta": "El Instituto de Educación Superior Público \"Diseño y Comunicación\" (IDC) es el primer instituto público de Lima Metropolitana licenciado por MINEDU (R.V. N.° 164-2025-MINEDU, 31 de diciembre de 2025).\n\nFundado el 22 de abril de 1965, cuenta con 60 años de trayectoria. Su director general es el Mag. Oscar Quito Cerna.",
+    "fuente": "Word maestro v1.0 — Módulo 4",
+    "estado": "confirmado"
   }
 ]

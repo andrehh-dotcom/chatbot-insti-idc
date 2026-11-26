@@ -35,6 +35,11 @@ class Router:
             "perfil": "desconocido"})
         txt = (text or "").strip()
         low = normalize(txt)
+        # Botones de la UI: "1. Postulante" -> "1" cuando el estado espera un menú.
+        partes = low.split()
+        if (len(partes) > 1 and partes[0] in {"1", "2", "3", "4", "5"}
+                and s["estado"] in {"inicio", "menu", *MENU_STATES}):
+            low = partes[0]
         if not txt:  # sin texto no hay nada que enrutar
             return Reply("No recibí texto. " + OPCIONES)
         refusal = privacy_refusal(txt)

@@ -8,6 +8,11 @@ valida identidad y deriva a atención humana.
 > El modelo de lenguaje es **opcional y remoto**: el bot funciona sin él y sin internet.
 > Lo que depende de terceros (Meta, Q10, tarifario) está marcado `PENDIENTE`.
 
+> **Entorno local actual:** la base es el **MySQL80 del sistema** (puerto 3306), con las
+> 25 tasas TUPA, 12 trámites, mallas curriculares y directorio institucional cargados.
+> Ver [`LEEME.md`](LEEME.md) para el arranque de un solo comando, la nueva interfaz y el
+> arreglo de las pestañas que se cerraban.
+
 ## Demo en 3 comandos
 
 Con Docker (Windows 11, Linux o macOS):

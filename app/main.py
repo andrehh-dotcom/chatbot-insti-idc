@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -25,7 +26,8 @@ STATIC_DIR = ROOT / "static"
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings = load_settings()
-    conn = db.connect(settings.db_path)
+    destino = settings.db_dsn if settings.db_backend == "mysql" else settings.db_path
+    conn = db.connect(destino, settings.db_backend)
     db.init_db(conn)
     db.seed_db(conn)
     app.state.settings = settings
@@ -35,7 +37,7 @@ async def lifespan(app: FastAPI):
                               settings, llm=app.state.llm)
     app.state.sender = build_sender(settings)
     logger.info("IDC bot iniciado en modo %s (DB %s) con LLM %s",
-                settings.mode, settings.db_path, settings.llm_provider)
+                settings.mode, settings.db_backend, settings.llm_provider)
     yield
     conn.close()
 
@@ -61,9 +63,13 @@ def chat(body: ChatIn, request: Request):
         raise HTTPException(status_code=400, detail="message no puede estar vacío")
     router: Router = request.app.state.router
     reply = router.handle(body.session_id or "web", text)
+    botones = reply.buttons
+    if not botones and reply.source == "menu":
+        botones = [m.group(0).strip() for m in
+                   re.finditer(r"(?m)^\s*\d+\.\s*.+$", reply.text)]
     return {"reply": reply.text, "source": reply.source,
             "provider": request.app.state.settings.llm_provider,
-            "buttons": reply.buttons}
+            "buttons": botones[:6]}
 
 
 @app.get("/webhook")
@@ -123,6 +129,7 @@ def health(request: Request):
     return {
         "status": "ok",
         "mode": settings.mode,
+        "db": settings.db_backend,
         "identity_mode": settings.identity_mode,
         "tz": settings.tz,
         "llm": settings.llm_provider,
