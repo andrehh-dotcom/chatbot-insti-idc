@@ -7,7 +7,7 @@
 | MySQL | **Tu MySQL80 del sistema**, puerto **3306**, contraseña de root reseteada |
 | Base de datos | `idc_chatbot` con usuario propio `idc_chatbot` (clave en `.env`) |
 | Datos cargados | 25 tasas TUPA (canal bancario completado), 12 trámites, 10 eventos, 4 carreras, 12 módulos, 15 contactos, 6 alumnos demo |
-| Conocimiento del bot | 21 entradas con datos reales del prospecto/TUPA (antes casi todo era `PENDIENTE`) |
+| Conocimiento del bot | 19 entradas con datos reales del prospecto/TUPA (antes casi todo era `PENDIENTE`) |
 | Servidor | `http://localhost:8000` · `/healthz` → `"db":"mysql"` |
 | Interfaz | Rediseñada: identidad IDC, menú de perfiles, botones clicables, panel lateral, sugerencias |
 | Pestañas | Abiertas fuera del Job Object de OpenChamber (sobreviven al cierre) |
@@ -57,7 +57,7 @@ padrón real de ~300 DNI y número para Meta Cloud API.
 - `app/config.py`: carga `.env` (antes solo funcionaba con Docker).
 - `app/rag.py`: sinónimos para preguntas como “¿dónde…?” o “¿cuánto…?”.
 - `app/router.py` + `app/main.py`: los menús devuelven botones clicables.
-- `data/kb.json`: 21 entradas con información real.
+- `data/kb.json`: 19 entradas con información real.
 - `static/index.html`: interfaz nueva.
 - `sql/schema_mysql.sql` + `sql/seed_mysql.sql`: esquema y datos MySQL.
 - `scripts/setup_mysql.ps1`: prepara la BD (usa `-Port 3306` con `MYSQL_ROOT_PASSWORD`).
